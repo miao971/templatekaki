@@ -204,9 +204,11 @@ footer .soc{display:flex;gap:6px;flex-wrap:wrap}footer .soc a{padding:10px 12px;
 {
 // ===== EDIT YOUR LINKS HERE =====
 // Leave a link as "" to hide that button. Product "shopee" links fall back to the shop link.
+// A product with Basic and Pro listings takes shopee:[["Basic",url],["Pro",url]].
 const LINKS={
   api:"",         // Apps Script /exec URL (toyyibPay direct buy). Empty = Shopee only.
   shopee:"https://shopee.com.my/templatekakimy",
+  custom:"https://shopee.com.my/product/9679542/49722943052", // Custom Excel Template listing
   gumroad:"",     // e.g. https://yourname.gumroad.com
   etsy:"",        // e.g. https://www.etsy.com/shop/TemplateKakiMY
   facebook:"",
@@ -216,25 +218,25 @@ const LINKS={
 // cat: HR & Payroll | Business | Industry systems | Personal
 // price: "" shows no price. hot: best seller badge.
 const P=[
- {n:"Payroll & Payslip Manager",ids:["SP-08B","SP-08P"],cat:"HR & Payroll",d:"EPF, SOCSO, EIS and PCB worked out for you. Monthly, daily-rated and part-time staff, OT, allowances and payslips. Pro adds EA Form and all payslips in one PDF.",t:["Basic","Pro"],hot:1,k:"gaji slip gaji payslip salary epf kwsp socso perkeso pcb ea form 工资"},
- {n:"Staff Leave Tracker",ids:["SP-06B"],cat:"HR & Payroll",d:"Leave applications with approval status and leave balances for every staff member.",t:[],k:"cuti annual leave mc kehadiran attendance 请假"},
- {n:"HR Letter Pack",ids:["SP-16"],cat:"HR & Payroll",d:"Offer letter, resignation letter, staff information form and more, every document in English, BM and 中文.",t:["Word"],k:"surat tawaran letak jawatan resignation offer letter borang"},
- {n:"Invoice & Quotation Manager",ids:["SP-05"],cat:"Business",d:"Make quotations, turn them into invoices and see who still owes you.",t:[],k:"invois sebut harga quotation 发票 报价"},
- {n:"Inventory & Stock Tracker",ids:["SP-02"],cat:"Business",d:"Stock in, stock out, balances and low-stock alerts.",t:[],k:"stok inventori 库存"},
- {n:"Purchase Order Tracker",ids:["SP-04"],cat:"Business",d:"Raise POs, follow up suppliers and track what has been received.",t:[],k:"pesanan belian po supplier"},
- {n:"Profit & Loss Tracker",ids:["SP-03"],cat:"Business",d:"Monthly sales, costs and profit at a glance.",t:[],k:"untung rugi p&l 盈亏"},
- {n:"Petty Cash & Expense Claim",ids:["SP-10"],cat:"Business",d:"Petty cash book, payment vouchers and staff expense claims.",t:[],k:"tunai runcit payment voucher claim 零用钱"},
- {n:"Rental Property Manager",ids:["SP-09"],cat:"Business",d:"Tenants, rent collection, rent changes, loan and property expenses.",t:[],k:"sewa rumah tenant 租房"},
- {n:"Tuition Centre Manager Pro",ids:["SP-15"],cat:"Industry systems",d:"Students, classes, fees, teacher pay, timetable, replacement classes and WhatsApp message templates.",t:["Pro"],k:"tuisyen tuition 补习"},
- {n:"Restaurant Manager Pro",ids:["SP-17"],cat:"Industry systems",d:"Daily sales, menu costing, supplier orders, staff roster and cleaning tasks for F&B.",t:["Pro"],k:"restoran kedai makan f&b 餐厅"},
- {n:"Beauty Salon & Spa Manager Pro",ids:["SP-18"],cat:"Industry systems",d:"Bookings, customers, packages, staff commission plus WhatsApp promo and birthday reminders.",t:["Pro"],k:"salun spa kecantikan 美容"},
- {n:"Insurance Agent Toolkit Pro",ids:["SP-11P"],cat:"Industry systems",d:"Clients, policies, renewals and follow-ups, plus a needs analysis client report in English, BM and 中文.",t:["Pro"],k:"insurans agent 保险"},
- {n:"2027 Planner (Malaysia)",ids:["SP-23"],cat:"Personal",d:"2027 public holidays by state, school holidays, long-weekend leave ideas, week view, habits and goals.",t:[],k:"planner kalendar cuti umum 2027 日历"},
- {n:"Wedding Planner",ids:["SP-21"],cat:"Personal",d:"Budget, guest list, checklist, vendor compare, song list and photo list for your big day.",t:[],k:"perkahwinan kahwin wedding 婚礼"},
- {n:"Monthly Budget Planner",ids:["SP-01"],cat:"Personal",d:"Income, spending and savings by month.",t:[],k:"bajet budget 预算"},
- {n:"LHDN e-Filing Record Organizer",ids:["SP-14"],cat:"Personal",d:"Keep your tax reliefs, receipts and income records for YA2026 in one place, ready for LHDN e-Filing.",t:[],k:"cukai pendapatan lhdn tax relief e-filing 报税"},
- {n:"Debt Payoff Planner",ids:["SP-13"],cat:"Personal",d:"See when each loan and card is paid off and how much interest you save.",t:[],k:"hutang loan debt 还债"},
- {n:"Investment Portfolio Tracker",ids:["SP-07"],cat:"Personal",d:"All your assets across platforms in one view. Live prices in Google Sheets.",t:[],k:"pelaburan saham investment 投资"}
+ {n:"Payroll & Payslip Manager",shopee:[["Basic","https://shopee.com.my/product/9679542/51822577150"],["Pro","https://shopee.com.my/product/9679542/48072275958"]],ids:["SP-08B","SP-08P"],cat:"HR & Payroll",d:"EPF, SOCSO, EIS and PCB worked out for you. Monthly, daily-rated and part-time staff, OT, allowances and payslips. Pro adds EA Form and all payslips in one PDF.",t:["Basic","Pro"],hot:1,k:"gaji slip gaji payslip salary epf kwsp socso perkeso pcb ea form 工资"},
+ {n:"Staff Leave Tracker",shopee:"https://shopee.com.my/product/9679542/57272115540",ids:["SP-06B"],cat:"HR & Payroll",d:"Leave applications with approval status and leave balances for every staff member.",t:[],k:"cuti annual leave mc kehadiran attendance 请假"},
+ {n:"HR Letter Pack",shopee:"https://shopee.com.my/product/9679542/46772743497",ids:["SP-16"],cat:"HR & Payroll",d:"Offer letter, resignation letter, staff information form and more, every document in English, BM and 中文.",t:["Word"],k:"surat tawaran letak jawatan resignation offer letter borang"},
+ {n:"Invoice & Quotation Manager",shopee:"https://shopee.com.my/product/9679542/56422006374",ids:["SP-05"],cat:"Business",d:"Make quotations, turn them into invoices and see who still owes you.",t:[],k:"invois sebut harga quotation 发票 报价"},
+ {n:"Inventory & Stock Tracker",shopee:"https://shopee.com.my/product/9679542/47022004549",ids:["SP-02"],cat:"Business",d:"Stock in, stock out, balances and low-stock alerts.",t:[],k:"stok inventori 库存"},
+ {n:"Purchase Order Tracker",shopee:"https://shopee.com.my/product/9679542/45522073815",ids:["SP-04"],cat:"Business",d:"Raise POs, follow up suppliers and track what has been received.",t:[],k:"pesanan belian po supplier"},
+ {n:"Profit & Loss Tracker",shopee:"https://shopee.com.my/product/9679542/55121993268",ids:["SP-03"],cat:"Business",d:"Monthly sales, costs and profit at a glance.",t:[],k:"untung rugi p&l 盈亏"},
+ {n:"Petty Cash & Expense Claim",shopee:"https://shopee.com.my/product/9679542/44722321291",ids:["SP-10"],cat:"Business",d:"Petty cash book, payment vouchers and staff expense claims.",t:[],k:"tunai runcit payment voucher claim 零用钱"},
+ {n:"Rental Property Manager",shopee:"https://shopee.com.my/product/9679542/47273135981",ids:["SP-09"],cat:"Business",d:"Tenants, rent collection, rent changes, loan and property expenses.",t:[],k:"sewa rumah tenant 租房"},
+ {n:"Tuition Centre Manager Pro",shopee:"https://shopee.com.my/product/9679542/52972702671",ids:["SP-15"],cat:"Industry systems",d:"Students, classes, fees, teacher pay, timetable, replacement classes and WhatsApp message templates.",t:["Pro"],k:"tuisyen tuition 补习"},
+ {n:"Restaurant Manager Pro",shopee:"https://shopee.com.my/product/9679542/53422675737",ids:["SP-17"],cat:"Industry systems",d:"Daily sales, menu costing, supplier orders, staff roster and cleaning tasks for F&B.",t:["Pro"],k:"restoran kedai makan f&b 餐厅"},
+ {n:"Beauty Salon & Spa Manager Pro",shopee:"https://shopee.com.my/product/9679542/54722755182",ids:["SP-18"],cat:"Industry systems",d:"Bookings, customers, packages, staff commission plus WhatsApp promo and birthday reminders.",t:["Pro"],k:"salun spa kecantikan 美容"},
+ {n:"Insurance Agent Toolkit Pro",shopee:"https://shopee.com.my/product/9679542/57072312161",ids:["SP-11P"],cat:"Industry systems",d:"Clients, policies, renewals and follow-ups, plus a needs analysis client report in English, BM and 中文.",t:["Pro"],k:"insurans agent 保险"},
+ {n:"2027 Planner (Malaysia)",shopee:"https://shopee.com.my/product/9679542/41287460442",ids:["SP-23"],cat:"Personal",d:"2027 public holidays by state, school holidays, long-weekend leave ideas, week view, habits and goals.",t:[],k:"planner kalendar cuti umum 2027 日历"},
+ {n:"Wedding Planner",shopee:"https://shopee.com.my/product/9679542/47773068840",ids:["SP-21"],cat:"Personal",d:"Budget, guest list, checklist, vendor compare, song list and photo list for your big day.",t:[],k:"perkahwinan kahwin wedding 婚礼"},
+ {n:"Monthly Budget Planner",shopee:"https://shopee.com.my/product/9679542/57172030864",ids:["SP-01"],cat:"Personal",d:"Income, spending and savings by month.",t:[],k:"bajet budget 预算"},
+ {n:"LHDN e-Filing Record Organizer",shopee:"https://shopee.com.my/product/9679542/53373095820",ids:["SP-14"],cat:"Personal",d:"Keep your tax reliefs, receipts and income records for YA2026 in one place, ready for LHDN e-Filing.",t:[],k:"cukai pendapatan lhdn tax relief e-filing 报税"},
+ {n:"Debt Payoff Planner",shopee:"https://shopee.com.my/product/9679542/47722604700",ids:["SP-13"],cat:"Personal",d:"See when each loan and card is paid off and how much interest you save.",t:[],k:"hutang loan debt 还债"},
+ {n:"Investment Portfolio Tracker",shopee:"https://shopee.com.my/product/9679542/55322096748",ids:["SP-07"],cat:"Personal",d:"All your assets across platforms in one view. Live prices in Google Sheets.",t:[],k:"pelaburan saham investment 投资"}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const cats=["All",...new Set(P.map(p=>p.cat))];
@@ -248,7 +250,7 @@ function priceText(p){const ids=p.ids||[],pr=id=>LIVE[id]?LIVE[id].price:PRICE[i
 function buyLinks(p){
   const s=p.shopee||LINKS.shopee,out=[],live=(p.ids||[]).filter(id=>LIVE[id]);
   for(const id of live){const v=live.length>1?(id.endsWith("P")?"Pro ":"Basic "):"";out.push(`<button type="button" class="btn" data-buy="${esc(id)}">Buy ${v}${rm(LIVE[id].price)}</button>`)}
-  if(s)out.push(`<a class="btn${live.length?" alt":""}" href="${esc(s)}" target="_blank" rel="noopener">${live.length?"Shopee":"Buy on Shopee"}</a>`);
+  for(const[v,u]of(Array.isArray(s)?s:s?[["",s]]:[]))out.push(`<a class="btn${live.length||v?" alt":""}" href="${esc(u)}" target="_blank" rel="noopener">${live.length?"Shopee":"Buy on Shopee"}${v?" "+esc(v):""}</a>`);
   if(p.gumroad)out.push(`<a class="btn alt" href="${esc(p.gumroad)}" target="_blank" rel="noopener">Gumroad</a>`);
   if(p.etsy)out.push(`<a class="btn alt" href="${esc(p.etsy)}" target="_blank" rel="noopener">Etsy</a>`);
   return out.join("")||`<span class="price" style="color:var(--mute)">Link coming soon</span>`;
@@ -287,7 +289,7 @@ form.addEventListener("submit",async e=>{
 if(LINKS.api)fetch(LINKS.api+"?action=products").then(r=>r.json()).then(d=>{if(d&&!d.error){LIVE=d;render()}}).catch(()=>{});
 chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;renderChips();render()});
 q.addEventListener("input",render);
-for(const id of["heroShopee","customBtn"]){const a=document.getElementById(id);if(LINKS.shopee){a.href=LINKS.shopee;a.target="_blank";a.rel="noopener"}else a.href="#shop"}
+for(const[id,u]of[["heroShopee",LINKS.shopee],["customBtn",LINKS.custom||LINKS.shopee]]){const a=document.getElementById(id);if(u){a.href=u;a.target="_blank";a.rel="noopener"}else a.href="#shop"}
 document.getElementById("soc").innerHTML=[["Shopee",LINKS.shopee],["Gumroad",LINKS.gumroad],["Etsy",LINKS.etsy],["Facebook",LINKS.facebook],["TikTok",LINKS.tiktok],["Threads",LINKS.threads]].filter(x=>x[1]).map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${x[0]}</a>`).join("");
 renderChips();render();
 }
