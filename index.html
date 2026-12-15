@@ -136,6 +136,8 @@ dialog::backdrop{background:#0009}
 .tier b{display:block;font:800 32px "Plus Jakarta Sans",sans-serif;color:var(--acc);margin:6px 0}
 .tier p{margin:0;color:#cfe8e3;font-size:15px}
 #custom .fine{margin-top:18px;color:#a8d3cb;font-size:14px}
+#custom .fine a{color:#fff}
+.tier .pay{width:100%;margin-top:14px}.tier .pay[hidden]{display:none}
 @media(max-width:720px){.tiers{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="custom">
@@ -143,10 +145,11 @@ dialog::backdrop{background:#0009}
 <h2>Need something made for your business?</h2>
 <p class="lead">Custom Excel or Google Sheets templates built to your workflow, with sheet language in English, BM or 中文. Delivery in 5 working days, 2 rounds of revisions included.</p>
 <div class="tiers">
-<div class="tier"><h3>Basic</h3><b>RM49.90</b><p>1 sheet: a record, tracker or printable form.</p></div>
-<div class="tier"><h3>Standard</h3><b>RM99.90</b><p>Up to 3 linked sheets with formulas, drop-downs and a summary.</p></div>
-<div class="tier"><h3>Advanced</h3><b>RM199.90</b><p>Up to 6 sheets: a mini-system with dashboard and reports.</p></div>
+<div class="tier"><h3>Basic</h3><b>RM49.90</b><p>1 sheet: a record, tracker or printable form.</p><a class="btn b1 pay" data-tier="basic" hidden>Pay RM49.90</a></div>
+<div class="tier"><h3>Standard</h3><b>RM99.90</b><p>Up to 3 linked sheets with formulas, drop-downs and a summary.</p><a class="btn b1 pay" data-tier="standard" hidden>Pay RM99.90</a></div>
+<div class="tier"><h3>Advanced</h3><b>RM199.90</b><p>Up to 6 sheets: a mini-system with dashboard and reports.</p><a class="btn b1 pay" data-tier="advanced" hidden>Pay RM199.90</a></div>
 </div>
+<p class="fine" id="payNote" hidden>How it works: tell us what you need by <a href="mailto:templatekaki@gmail.com">email</a> or Instagram DM first. Once we confirm the tier, pay with Touch 'n Go eWallet, DuitNow QR, FPX online banking or card, and we start building.</p>
 <div style="margin-top:22px"><a class="btn b1" id="customBtn" href="#">Order on Shopee</a></div>
 </div>
 </section>
@@ -209,6 +212,11 @@ const LINKS={
   api:"",         // Apps Script /exec URL (toyyibPay direct buy). Empty = Shopee only.
   shopee:"https://shopee.com.my/templatekakimy",
   custom:"https://shopee.com.my/product/9679542/49722943052", // Custom Excel Template listing
+  customPay:{     // HitPay payment links for the Custom tiers (TnG, DuitNow, FPX, card). "" = hide that Pay button.
+    basic:"",     // RM49.90
+    standard:"",  // RM99.90
+    advanced:""   // RM199.90
+  },
   gumroad:"",     // e.g. https://yourname.gumroad.com
   etsy:"",        // e.g. https://www.etsy.com/shop/TemplateKakiMY
   facebook:"",
@@ -290,6 +298,8 @@ if(LINKS.api)fetch(LINKS.api+"?action=products").then(r=>r.json()).then(d=>{if(d
 chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;renderChips();render()});
 q.addEventListener("input",render);
 for(const[id,u]of[["heroShopee",LINKS.shopee],["customBtn",LINKS.custom||LINKS.shopee]]){const a=document.getElementById(id);if(u){a.href=u;a.target="_blank";a.rel="noopener"}else a.href="#shop"}
+{let any=0;for(const a of document.querySelectorAll(".tier .pay")){const u=(LINKS.customPay||{})[a.dataset.tier];if(u&&/^https:\/\/[^\/]*hit-?pay/i.test(u)){a.href=u;a.target="_blank";a.rel="noopener";a.hidden=false;any=1}}
+ document.getElementById("payNote").hidden=!any}
 document.getElementById("soc").innerHTML=[["Shopee",LINKS.shopee],["Gumroad",LINKS.gumroad],["Etsy",LINKS.etsy],["Facebook",LINKS.facebook],["TikTok",LINKS.tiktok],["Threads",LINKS.threads]].filter(x=>x[1]).map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${x[0]}</a>`).join("");
 renderChips();render();
 }
