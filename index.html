@@ -169,7 +169,7 @@ footer .soc{display:flex;gap:6px;flex-wrap:wrap}footer .soc a{padding:10px 12px;
 <section id="buy" class="wrap">
 <h2>How to buy</h2>
 <div class="steps">
-<div><b>1</b><h3>Pick a template</h3><p>Tap Buy and pay here with FPX online banking, DuitNow QR or card. Prefer Shopee? Tap the Shopee button instead.</p></div>
+<div><b>1</b><h3>Pick a template</h3><p id="step1">Tap Buy on Shopee to order your template. For custom work, pay right here with Touch 'n Go eWallet or DuitNow QR once we confirm your tier.</p></div>
 <div><b>2</b><h3>Get your file</h3><p>The Excel file, or a Google Sheets copy link, is sent to your email after payment.</p></div>
 <div><b>3</b><h3>Start using it</h3><p>Follow the How To Use sheet in English, BM or 中文. Questions? Message us any time.</p></div>
 </div>
@@ -294,6 +294,7 @@ form.addEventListener("submit",async e=>{
    "Payment was not completed. No money was taken. You can try again or buy on Shopee.";
   if(st=="1"&&LINKS.api)fetch(LINKS.api+"?"+new URLSearchParams({action:"check",billcode:code})).catch(()=>{});
   history.replaceState(null,"",location.pathname+location.hash)}}
+if(LINKS.api)document.getElementById("step1").textContent="Tap Buy and pay here with FPX online banking, DuitNow QR or card. Prefer Shopee? Tap the Shopee button instead.";
 if(LINKS.api)fetch(LINKS.api+"?action=products").then(r=>r.json()).then(d=>{if(d&&!d.error){LIVE=d;render()}}).catch(()=>{});
 chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;renderChips();render()});
 q.addEventListener("input",render);
