@@ -1,0 +1,42 @@
+User-agent: *
+Allow: /
+Disallow: /tools/
+Disallow: /data/
+
+# AI search engines are welcome to read and cite this site
+User-agent: GPTBot
+Allow: /
+Disallow: /tools/
+Disallow: /data/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /tools/
+Disallow: /data/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /tools/
+Disallow: /data/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /tools/
+Disallow: /data/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /tools/
+Disallow: /data/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /tools/
+Disallow: /data/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /tools/
+Disallow: /data/
+
+Sitemap: https://templatekaki.pages.dev/sitemap.xml

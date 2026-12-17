@@ -1,0 +1,27 @@
+# TemplateKaki MY
+
+> Malaysian shop selling Excel and Google Sheets templates for small businesses and personal use. Files work in Excel 2010+ and Google Sheets with no macros, open with sample data, and are sent by email after purchase (sold through Shopee Malaysia: https://shopee.com.my/templatekakimy). Custom templates from RM49.90.
+
+## Templates
+- [Payroll & Payslip Manager](https://templatekaki.pages.dev/templates/payroll-template-malaysia/): EPF, SOCSO, EIS and PCB worked out for you. Monthly, daily-rated and part-time staff, OT, allowances and payslips. Pro adds EA Form and all payslips in one PDF. Price: Basic RM12.99 · Pro RM18.99.
+- [Staff Leave Tracker](https://templatekaki.pages.dev/templates/leave-tracker-excel-malaysia/): Leave applications with approval status and leave balances for every staff member. Price: RM9.99.
+- [HR Letter Pack](https://templatekaki.pages.dev/templates/hr-letter-templates-malaysia/): Offer letter, resignation letter, staff information form and more, every document in English, BM and 中文. Price: RM9.99.
+- [Invoice & Quotation Manager](https://templatekaki.pages.dev/templates/invoice-quotation-template-malaysia/): Make quotations, turn them into invoices and see who still owes you. Price: RM8.99.
+- [Inventory & Stock Tracker](https://templatekaki.pages.dev/templates/inventory-stock-template-excel-malaysia/): Stock in, stock out, balances and low-stock alerts. Price: RM11.90.
+- [Purchase Order Tracker](https://templatekaki.pages.dev/templates/purchase-order-template-excel/): Raise POs, follow up suppliers and track what has been received. Price: RM8.99.
+- [Profit & Loss Tracker](https://templatekaki.pages.dev/templates/profit-loss-template-excel-malaysia/): Monthly sales, costs and profit at a glance. Price: RM8.99.
+- [Petty Cash & Expense Claim](https://templatekaki.pages.dev/templates/petty-cash-expense-claim-template/): Petty cash book, payment vouchers and staff expense claims. Price: RM4.99.
+- [Rental Property Manager](https://templatekaki.pages.dev/templates/rental-property-management-excel/): Tenants, rent collection, rent changes, loan and property expenses. Price: RM9.99.
+- [Tuition Centre Manager Pro](https://templatekaki.pages.dev/templates/tuition-centre-management-excel/): Students, classes, fees, teacher pay, timetable, replacement classes and WhatsApp message templates. Price: RM45.90.
+- [Restaurant Manager Pro](https://templatekaki.pages.dev/templates/restaurant-management-excel-template/): Daily sales, menu costing, supplier orders, staff roster and cleaning tasks for F&B. Price: RM49.90.
+- [Beauty Salon & Spa Manager Pro](https://templatekaki.pages.dev/templates/beauty-salon-spa-excel-template/): Bookings, customers, packages, staff commission plus WhatsApp promo and birthday reminders. Price: RM45.90.
+- [Insurance Agent Toolkit Pro](https://templatekaki.pages.dev/templates/insurance-agent-excel-template/): Clients, policies, renewals and follow-ups, plus a needs analysis client report in English, BM and 中文. Price: RM29.99.
+- [2027 Planner (Malaysia)](https://templatekaki.pages.dev/templates/2027-planner-malaysia/): 2027 public holidays by state, school holidays, long-weekend leave ideas, week view, habits and goals. Price: RM9.90.
+- [Wedding Planner](https://templatekaki.pages.dev/templates/wedding-planner-excel-malaysia/): Budget, guest list, checklist, vendor compare, song list and photo list for your big day. Price: RM12.90.
+- [Monthly Budget Planner](https://templatekaki.pages.dev/templates/monthly-budget-planner-excel-malaysia/): Income, spending and savings by month. Price: RM4.99.
+- [LHDN e-Filing Record Organizer](https://templatekaki.pages.dev/templates/lhdn-tax-relief-record-excel/): Keep your tax reliefs, receipts and income records for YA2026 in one place, ready for LHDN e-Filing. Price: RM15.90.
+- [Debt Payoff Planner](https://templatekaki.pages.dev/templates/debt-payoff-planner-excel/): See when each loan and card is paid off and how much interest you save. Price: RM3.99.
+- [Investment Portfolio Tracker](https://templatekaki.pages.dev/templates/investment-portfolio-tracker-excel/): All your assets across platforms in one view. Live prices in Google Sheets. Price: RM7.99.
+
+## Services
+- [Custom Excel & Google Sheets templates](https://templatekaki.pages.dev/custom-excel-template/): Basic RM49.90, Standard RM99.90, Advanced RM199.90.

@@ -1,0 +1,279 @@
+"""Build the SEO pages for templatekaki.pages.dev.
+
+Run from the repo root:  python3 tools/build.py
+Edits products in data/products.json; prices stay in the PRICE map in index.html.
+Writes: index.html (head tags, product array, static cards), templates/<slug>/index.html,
+custom-excel-template/index.html, sitemap.xml, robots.txt, llms.txt.
+"""
+import json, re, html, datetime, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE = "https://templatekaki.pages.dev/"
+SHOP = "https://shopee.com.my/templatekakimy"
+TODAY = datetime.date.today().isoformat()
+E = html.escape
+
+P = json.loads((ROOT / "data/products.json").read_text(encoding="utf-8"))
+idx = (ROOT / "index.html").read_text(encoding="utf-8")
+PRICE = json.loads(re.search(r"const PRICE=(\{.*?\});", idx).group(1))
+
+
+def rm(x): return f"RM{x:.2f}"
+
+
+def prices(p):
+    ids = p["ids"]
+    out = []
+    for i in ids:
+        if i in PRICE:
+            v = ("Pro " if i.endswith("P") else "Basic ") if len(ids) > 1 else ""
+            out.append(v + rm(PRICE[i]))
+    return " · ".join(out)
+
+
+def shopee_links(p):
+    s = p.get("shopee") or SHOP
+    return s if isinstance(s, list) else [["", s]]
+
+
+def replace_between(text, start, end, new):
+    a = text.index(start) + len(start)
+    b = text.index(end, a)
+    return text[:a] + new + text[b:]
+
+
+def ld(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
+ORG = {"@type": "Organization", "@id": SITE + "#org", "name": "TemplateKaki MY", "url": SITE,
+       "email": "templatekaki@gmail.com", "areaServed": "MY",
+       "sameAs": [SHOP, "https://www.etsy.com/shop/TemplateKakiMY", "https://www.instagram.com/templatekakimy"]}
+
+# ---------- shared look for the sub pages ----------
+CSS = """:root{color-scheme:light dark;--bg:light-dark(#f4f8f7,#0b1716);--card:light-dark(#fff,#12211f);--ink:light-dark(#10201e,#e6f0ee);--mute:light-dark(#4f6563,#9db3b0);--line:light-dark(#d6e4e1,#24403c);--teal:#0b4f4a;--teal2:#0f6e66;--mint:#d8f2ec;--acc:#f5b52e}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.15;margin:0}a{color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header{background:var(--teal);color:#fff}nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px "Plus Jakarta Sans",sans-serif;text-decoration:none}
+.logo i{width:34px;height:34px;border-radius:9px;background:var(--acc);display:grid;place-items:center;color:var(--teal);font-style:normal}
+nav .links a{padding:10px 12px;text-decoration:none;opacity:.9}
+.hero{padding:18px 0 40px}.crumb{font-size:14px;color:#a8d3cb;margin-bottom:14px}.crumb a{color:#cfe8e3}
+.hero h1{font-size:clamp(28px,4.5vw,42px)}.hero p{color:#cfe8e3;font-size:17px;margin:14px 0 20px;max-width:40em}
+.price{font:800 26px "Plus Jakarta Sans",sans-serif;color:var(--acc);margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;font-size:15px}
+.b1{background:var(--acc);color:#1d1503}.b2{color:#fff;box-shadow:inset 0 0 0 2px #ffffff66}.cta{display:flex;gap:10px;flex-wrap:wrap}
+main section{padding:30px 0;border-bottom:1px solid var(--line)}main h2{font-size:26px;margin-bottom:14px}
+ul.f{padding-left:0;list-style:none;display:grid;gap:8px}ul.f li{padding-left:30px;position:relative}
+ul.f li:before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--mint);color:#0b4f4a;display:grid;place-items:center;font-weight:700;font-size:13px}
+.lang p{margin:0 0 12px}.lang b{display:block;font-size:13px;color:var(--teal2);letter-spacing:.04em;text-transform:uppercase}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 18px;margin-bottom:10px}summary{cursor:pointer;font-weight:700;padding:12px 0}
+.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.rel a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none}
+.rel small{color:var(--mute);display:block}
+.tiers{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.tiers div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.tiers b{display:block;font:800 26px "Plus Jakarta Sans",sans-serif;color:var(--teal2)}
+footer{background:#07302d;color:#cfe8e3;padding:28px 0;font-size:15px;margin-top:30px}footer a{color:#fff}"""
+
+
+def page(title, desc, path, body, schema, lang="en"):
+    url = SITE + path
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="TemplateKaki MY">
+<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">
+<meta property="og:locale" content="en_MY"><meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>{CSS}</style>
+{ld(schema)}
+</head>
+<body>
+<header><div class="wrap">
+<nav><a class="logo" href="../../"><i>TK</i>TemplateKaki MY</a><div class="links"><a href="../../#shop">All templates</a><a href="../../custom-excel-template/">Custom</a><a href="../../#policies">Contact</a></div></nav>
+{body}
+<footer><div class="wrap">TemplateKaki MY · Excel &amp; Google Sheets templates made in Malaysia · <a href="mailto:templatekaki@gmail.com">templatekaki@gmail.com</a> · <a href="{SHOP}" rel="noopener">Shopee shop</a></div></footer>
+</body>
+</html>
+""".replace('href="../../custom-excel-template/"', 'href="../../custom-excel-template/"')
+
+
+def product_page(p):
+    path = f"templates/{p['slug']}/"
+    pr = prices(p)
+    buttons = "".join(
+        f'<a class="btn {"b1" if i == 0 else "b2"}" href="{E(u)}" rel="noopener">Buy {E(v + " ") if v else ""}on Shopee</a>'
+        for i, (v, u) in enumerate(shopee_links(p)))
+    feats = "".join(f"<li>{E(f)}</li>" for f in p["feat"])
+    howto = "English, Bahasa Melayu and 中文" if p.get("tri") else "English"
+    good = [
+        "Works in Microsoft Excel 2010 or newer and in Google Sheets. No macros.",
+        "Opens with sample data (Demo Mode), so you can see it working before you type anything.",
+        f"How To Use guide in {howto}.",
+        "Digital file: sent to your email after payment. One-time payment, no monthly fee.",
+        "Bug-checked before release, and we help if anything does not work.",
+    ]
+    if "Word" in p["t"]:
+        good = ["Editable Microsoft Word documents.",
+                "Digital files: sent to your email after payment. One-time payment.",
+                "Every document in English, Bahasa Melayu and 中文."]
+    goods = "".join(f"<li>{E(g)}</li>" for g in good)
+    faq = p["faq"] + [["How do I receive the file?",
+                       "Order on Shopee and leave your email in the message to the seller. The file is sent to your email after payment; please check Spam or Promotions too."],
+                      ["Can you make a version for my business?",
+                       "Yes. We build custom Excel and Google Sheets templates from RM49.90. See the custom templates page."]]
+    faqs = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in faq)
+    rel = [r for r in P if r["cat"] == p["cat"] and r is not p][:3] or [r for r in P if r is not p][:3]
+    rels = "".join(f'<a href="../{r["slug"]}/"><strong>{E(r["n"])}</strong><small>{E(r["d"])}</small></a>' for r in rel)
+    body = f"""<div class="hero">
+<div class="crumb"><a href="../../">Home</a> › <a href="../../#shop">{E(p['cat'])}</a> › {E(p['n'])}</div>
+<h1>{E(p['h1'])}</h1>
+<p>{E(p['intro'])}</p>
+<div class="price">{E(pr)}</div>
+<div class="cta">{buttons}</div>
+</div></div></header>
+<main class="wrap">
+<section><h2>What's inside</h2><ul class="f">{feats}</ul></section>
+<section><h2>Who it's for</h2><p>{E(p['for'])}</p></section>
+<section><h2>Good to know</h2><ul class="f">{goods}</ul></section>
+<section class="lang"><h2>Bahasa Melayu &amp; 中文</h2>
+<p lang="ms"><b>Bahasa Melayu</b>{E(p['bm'])}</p>
+<p lang="zh"><b>中文</b>{E(p['zh'])}</p></section>
+<section><h2>Questions</h2>{faqs}</section>
+<section><h2>Related templates</h2><div class="rel">{rels}</div></section>
+</main>"""
+    offers = []
+    for i, (v, u) in enumerate(shopee_links(p)):
+        pid = p["ids"][i] if i < len(p["ids"]) else p["ids"][0]
+        if pid in PRICE:
+            offers.append({"@type": "Offer", "name": (v or p["n"]), "price": f"{PRICE[pid]:.2f}",
+                           "priceCurrency": "MYR", "availability": "https://schema.org/InStock", "url": u,
+                           "seller": {"@id": SITE + "#org"}})
+    schema = {"@context": "https://schema.org", "@graph": [
+        ORG,
+        {"@type": "Product", "name": p["n"], "description": p["desc"], "url": SITE + path,
+         "category": "Spreadsheet template", "brand": {"@type": "Brand", "name": "TemplateKaki MY"},
+         "sku": "-".join(p["ids"]), "offers": offers},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE},
+            {"@type": "ListItem", "position": 2, "name": p["n"], "item": SITE + path}]},
+        {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]}
+    return path, page(p["title"] + " | TemplateKaki MY", p["desc"], path, body, schema)
+
+
+def custom_page():
+    path = "custom-excel-template/"
+    title = "Custom Excel Template Malaysia – Made for Your Business | TemplateKaki MY"
+    desc = ("Custom Excel and Google Sheets templates built to your workflow by a Malaysian template maker. "
+            "From RM49.90, 2 revisions, about 5 working days, sheets in English, BM or Chinese.")
+    tiers = [("Basic", "RM49.90", "1 sheet: a record, tracker or printable form."),
+             ("Standard", "RM99.90", "Up to 3 linked sheets with formulas, drop-downs and a summary."),
+             ("Advanced", "RM199.90", "Up to 6 sheets: a mini-system with dashboard and reports.")]
+    tiers_html = "".join(f"<div><h3>{a}</h3><b>{b}</b><p>{c}</p></div>" for a, b, c in tiers)
+    faq = [["How do I order?", "Tell us what you need by email or Instagram DM. Once we agree on the tier, you pay and we start building. You can also order through our Shopee listing."],
+           ["How long does it take?", "About 5 working days, with 2 rounds of revisions included."],
+           ["Can the sheets be in Bahasa Melayu or Chinese?", "Yes, sheet text can be in English, Bahasa Melayu or 中文."],
+           ["Do you build macros or Apps Script?", "Custom template orders cover Excel and Google Sheets formulas only, with no macros or Apps Script."]]
+    faqs = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in faq)
+    body = f"""<div class="hero">
+<div class="crumb"><a href="../">Home</a> › Custom templates</div>
+<h1>Custom Excel &amp; Google Sheets Templates for Malaysian Businesses</h1>
+<p>Still tracking things in messy spreadsheets or on paper? Tell us how your business works and we build a clean Excel or Google Sheets template around it, with formulas, drop-downs and checks that stop common mistakes.</p>
+<div class="cta"><a class="btn b1" href="mailto:templatekaki@gmail.com">Email us your needs</a><a class="btn b2" href="https://shopee.com.my/product/9679542/49722943052" rel="noopener">Order on Shopee</a></div>
+</div></div></header>
+<main class="wrap">
+<section><h2>Prices</h2><div class="tiers">{tiers_html}</div><p>Delivery in about 5 working days. 2 rounds of revisions included. Sheet language in English, BM or 中文.</p></section>
+<section><h2>Good for</h2><ul class="f"><li>Stock, order and delivery records</li><li>Staff, attendance and commission sheets</li><li>Quotation, invoice and claim forms</li><li>Dashboards and monthly reports</li><li>Turning a messy existing file into a clean, checked one</li></ul></section>
+<section class="lang"><h2>Bahasa Melayu &amp; 中文</h2>
+<p lang="ms"><b>Bahasa Melayu</b>Kami buat template Excel dan Google Sheets khas mengikut cara perniagaan anda: dari RM49.90, siap dalam kira-kira 5 hari bekerja, 2 kali pindaan.</p>
+<p lang="zh"><b>中文</b>按你的生意流程定制 Excel 和 Google Sheets 模板：RM49.90 起，约 5 个工作天完成，含 2 次修改。</p></section>
+<section><h2>Questions</h2>{faqs}</section>
+</main>"""
+    body = body.replace('href="../"', 'href="../"')
+    schema = {"@context": "https://schema.org", "@graph": [ORG,
+        {"@type": "Service", "name": "Custom Excel & Google Sheets template", "provider": {"@id": SITE + "#org"},
+         "areaServed": "MY", "url": SITE + path, "description": desc,
+         "offers": [{"@type": "Offer", "name": a, "price": b[2:], "priceCurrency": "MYR"} for a, b, _ in tiers]},
+        {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]}
+    html_ = page(title, desc, path, body, schema)
+    # one level deep, so fix the ../../ links from the shared header
+    return path, html_.replace("../../", "../")
+
+
+# ---------- write pages ----------
+written = []
+for p in P:
+    path, h = product_page(p)
+    (ROOT / path).mkdir(parents=True, exist_ok=True)
+    (ROOT / path / "index.html").write_text(h, encoding="utf-8")
+    written.append(path)
+path, h = custom_page()
+(ROOT / path).mkdir(parents=True, exist_ok=True)
+(ROOT / path / "index.html").write_text(h, encoding="utf-8")
+written.append(path)
+
+# ---------- home page ----------
+home_desc = ("Malaysian Excel and Google Sheets templates: payroll with EPF, SOCSO and PCB, leave, invoices, "
+             "inventory, and systems for tuition centres, restaurants and salons. How To Use in EN, BM and 中文.")
+home_schema = {"@context": "https://schema.org", "@graph": [ORG,
+    {"@type": "WebSite", "name": "TemplateKaki MY", "url": SITE, "publisher": {"@id": SITE + "#org"}, "inLanguage": "en-MY"},
+    {"@type": "ItemList", "name": "TemplateKaki MY templates", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "url": SITE + "templates/" + p["slug"] + "/", "name": p["n"]}
+        for i, p in enumerate(P)]}]}
+head = f"""
+<meta name="description" content="{E(home_desc)}">
+<link rel="canonical" href="{SITE}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="TemplateKaki MY">
+<meta property="og:title" content="Excel &amp; Google Sheets Templates Malaysia | TemplateKaki MY">
+<meta property="og:description" content="{E(home_desc)}"><meta property="og:url" content="{SITE}"><meta property="og:locale" content="en_MY">
+{ld(home_schema)}
+"""
+idx = replace_between(idx, "<!-- SEO-HEAD-START (generated by tools/build.py, do not edit by hand) -->", "<!-- SEO-HEAD-END -->", head)
+
+js_rows = []
+for p in P:
+    row = {"n": p["n"], "s": p["slug"], "shopee": p["shopee"], "ids": p["ids"], "cat": p["cat"], "d": p["d"], "t": p["t"], "k": p["k"]}
+    if p.get("hot"): row["hot"] = 1
+    js_rows.append(" " + json.dumps(row, ensure_ascii=False))
+js = "\nconst P=[\n" + ",\n".join(js_rows) + "\n];\n"
+idx = replace_between(idx, "// P-START (generated from data/products.json by tools/build.py; edit products there)", "// P-END", js)
+
+cards = []
+for p in P:
+    tags = ('<span class="hot">Best seller</span>' if p.get("hot") else "") + "".join(f"<span>{E(t)}</span>" for t in p["t"])
+    links = shopee_links(p)
+    buys = "".join(f'<a class="btn{" alt" if v else ""}" href="{E(u)}" target="_blank" rel="noopener">Buy on Shopee{" " + E(v) if v else ""}</a>' for v, u in links)
+    cards.append(f'<article class="card"><div class="cat">{E(p["cat"])}</div><h3><a href="templates/{p["slug"]}/">{E(p["n"])}</a></h3>'
+                 f'<div class="tags">{tags}</div><p>{E(p["d"])}</p><div class="price">{E(prices(p))}</div>'
+                 f'<div class="buy">{buys}<a class="btn alt" href="templates/{p["slug"]}/">Details</a></div></article>')
+idx = replace_between(idx, "<!-- CARDS-START -->", "<!-- CARDS-END -->", "\n" + "\n".join(cards) + "\n")
+(ROOT / "index.html").write_text(idx, encoding="utf-8")
+
+# ---------- sitemap, robots, llms.txt ----------
+urls = [SITE] + [SITE + w for w in written]
+(ROOT / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+(ROOT / "robots.txt").write_text(
+    "User-agent: *\nAllow: /\nDisallow: /tools/\nDisallow: /data/\n\n"
+    "# AI search engines are welcome to read and cite this site\n"
+    + "".join(f"User-agent: {b}\nAllow: /\nDisallow: /tools/\nDisallow: /data/\n\n" for b in
+              ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended"])
+    + f"Sitemap: {SITE}sitemap.xml\n", encoding="utf-8")
+llms = ["# TemplateKaki MY", "",
+        "> Malaysian shop selling Excel and Google Sheets templates for small businesses and personal use. "
+        "Files work in Excel 2010+ and Google Sheets with no macros, open with sample data, and are sent by email after purchase "
+        "(sold through Shopee Malaysia: " + SHOP + "). Custom templates from RM49.90.", "", "## Templates"]
+for p in P:
+    llms.append(f"- [{p['n']}]({SITE}templates/{p['slug']}/): {p['d']} Price: {prices(p)}.")
+llms += ["", "## Services", f"- [Custom Excel & Google Sheets templates]({SITE}custom-excel-template/): Basic RM49.90, Standard RM99.90, Advanced RM199.90."]
+(ROOT / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
+print("pages:", len(written), "| urls in sitemap:", len(urls))
