@@ -1,0 +1,569 @@
+[
+ {
+  "slug": "inventory-spreadsheet",
+  "n": "Inventory & Sales Tracker Pro",
+  "cat": "Small business",
+  "etsy": "https://www.etsy.com/listing/4626606853/inventory-spreadsheet-excel-google",
+  "img": "https://i.etsystatic.com/69259797/r/il/977b56/8935102038/il_794xN.8935102038_cjlo.jpg",
+  "title": "Inventory Spreadsheet for Small Business (Excel, Sheets)",
+  "desc": "Inventory spreadsheet for small shops, makers and resellers. Live stock, reorder list, bin locations, shelf labels and profit by sales channel. Excel and Google Sheets.",
+  "h1": "Inventory Spreadsheet for Small Business, Makers and Resellers",
+  "intro": "An inventory and sales tracker designed by a working warehouse manager. It covers what most stock sheets leave out: shelf locations, stock counts, production recipes and the profit left after marketplace fees.",
+  "feat": [
+   "Live stock balance with average daily usage and days of stock left",
+   "Reorder list with suggested quantities and the supplier to buy from",
+   "Sales and profit by channel: Etsy, Amazon, eBay, Shopify, markets and wholesale",
+   "Production sheet that uses up materials when you make a batch",
+   "Bin locations with printable shelf labels, 16 per Letter page",
+   "Stock count sheet that works out the adjustment for you",
+   "Room for 500 products and 3,000 stock-out lines"
+  ],
+  "for": "Craft sellers, resellers and small shops with up to 500 products who have outgrown a simple list but do not want monthly inventory software.",
+  "hq": "How do I know when to reorder stock?",
+  "hp": [
+   "Multiply your average daily sales by the number of days your supplier takes to deliver, then add a safety buffer. If you sell 4 candles a day, delivery takes 10 days and you keep 5 spare days, reorder when stock falls to 4 × (10 + 5) = 60.",
+   "In a spreadsheet, days of stock left is current stock ÷ average daily sales. Reorder when that number gets close to your delivery time."
+  ],
+  "faq": [
+   [
+    "Does it scan barcodes?",
+    "No. Labels show the SKU and bin location as text. Barcode or QR labels can be added in a custom version."
+   ],
+   [
+    "Can it track raw materials?",
+    "Yes. Set a recipe once and each production batch adds finished stock and deducts the materials."
+   ]
+  ]
+ },
+ {
+  "slug": "wholesale-line-sheet-template",
+  "n": "Wholesale Order Tracker & Line Sheet",
+  "cat": "Small business",
+  "etsy": "https://www.etsy.com/listing/4627307907/wholesale-order-tracker-spreadsheet-line",
+  "img": "https://i.etsystatic.com/69259797/r/il/dfd148/8988812031/il_794xN.8988812031_hjpf.jpg",
+  "title": "Wholesale Line Sheet Template & Order Tracker (Excel)",
+  "desc": "Wholesale line sheet template with order tracker, invoices, packing slips, Net 30 payments and reorder follow-ups. For makers selling to shops. Excel and Google Sheets.",
+  "h1": "Wholesale Line Sheet Template and Order Tracker",
+  "intro": "For makers who sell to boutiques and gift shops. One file holds your product list, every store, every order and every payment, and prints the line sheet, invoice and packing slip.",
+  "feat": [
+   "Printable line sheet with wholesale price, MSRP, case pack and terms",
+   "Invoice and packing slip from an order number",
+   "Net 15 / 30 / 60 terms, part payments and overdue alerts",
+   "Returns, refunds and credit notes",
+   "A list of stores that are due for a reorder",
+   "Top stores, top products and sales by source, including Faire and trade shows"
+  ],
+  "for": "Candle, soap, jewelry, stationery and other small brands that supply retailers directly or through Faire.",
+  "hq": "What should a wholesale line sheet include?",
+  "hp": [
+   "A line sheet should show each product's name, SKU, wholesale price, suggested retail price (MSRP) and case pack, plus your opening minimum, reorder minimum, payment terms, lead time and contact details.",
+   "A common starting point is keystone pricing: the shop sells at about twice the wholesale price. A $12 wholesale candle would retail at about $24."
+  ],
+  "faq": [
+   [
+    "Can I add product photos to the line sheet?",
+    "Not in the standard file. Photos and your logo can be added in a custom version."
+   ],
+   [
+    "Is it accounting software?",
+    "No. It tracks orders and payments, and sales tax is not added."
+   ]
+  ]
+ },
+ {
+  "slug": "schedule-c-spreadsheet",
+  "n": "Quarterly Tax & Schedule C Tracker",
+  "cat": "Small business",
+  "etsy": "https://www.etsy.com/listing/4631065394/quarterly-tax-tracker-spreadsheet",
+  "img": "https://i.etsystatic.com/69259797/r/il/1e646f/8971184082/il_794xN.8971184082_3036.jpg",
+  "title": "Schedule C Spreadsheet & Quarterly Tax Tracker (Excel)",
+  "desc": "Schedule C spreadsheet for self-employed sellers and freelancers. Income, expenses, mileage and estimated quarterly taxes with 2026 and 2027 IRS figures.",
+  "h1": "Schedule C Spreadsheet and Quarterly Tax Tracker for the Self-Employed",
+  "intro": "Log income, expenses and business miles during the year. The file sorts them into Schedule C lines, estimates your federal tax and shows what to pay at each quarterly due date.",
+  "feat": [
+   "Schedule C summary, lines 1 to 31, filled in from your entries",
+   "Estimated self-employment and federal income tax for four filing statuses",
+   "Quarterly payment planner with Paid, Due soon and Overdue status",
+   "Safe-harbor option for paying the penalty-safe minimum",
+   "Mileage log with the IRS standard rate for each trip date",
+   "2026 and 2027 brackets, deductions and due dates already included"
+  ],
+  "for": "US Etsy sellers, craft vendors, online sellers and freelancers who file a Schedule C.",
+  "hq": "How much should I set aside for self-employment tax?",
+  "hp": [
+   "Self-employment tax is 15.3% of 92.35% of your net profit, which is about 14.1%. Federal income tax, and state tax where it applies, comes on top. On $10,000 of net profit, self-employment tax alone is about $1,413.",
+   "Estimated payments are normally due April 15, June 15, September 15 and January 15. A date that falls on a weekend or holiday moves to the next business day."
+  ],
+  "faq": [
+   [
+    "Does it cover state tax?",
+    "Only as a rough estimate, from a state rate you enter yourself."
+   ],
+   [
+    "Is this tax advice?",
+    "No. It gives planning estimates. Please check your return with a tax professional."
+   ]
+  ]
+ },
+ {
+  "slug": "handmade-pricing-calculator",
+  "n": "Product Pricing Calculator",
+  "cat": "Small business",
+  "etsy": "https://www.etsy.com/listing/4631108739/pricing-calculator-spreadsheet-handmade",
+  "img": "https://i.etsystatic.com/69259797/r/il/718f67/9019387143/il_794xN.9019387143_aado.jpg",
+  "title": "Pricing Calculator for Handmade Products (Excel, Sheets)",
+  "desc": "Work out what to charge for handmade products. Material cost, labor, Etsy fees, wholesale and retail prices and hourly pay. Excel and Google Sheets.",
+  "h1": "Pricing Calculator Spreadsheet for Handmade Products",
+  "intro": "Enter your supplies once, build each product from its materials, and see the real cost, a suggested price and what you keep on each sales channel.",
+  "feat": [
+   "True cost per item from materials, labor and overhead",
+   "Suggested wholesale and retail prices",
+   "Profit side by side for Etsy, Shopify, craft fairs, Amazon Handmade and wholesale",
+   "Batch shopping list showing how much material to buy",
+   "What-if test for supply price increases",
+   "Your real hourly pay for each product"
+  ],
+  "for": "Candle, soap, jewelry and other handmade sellers who sell in more than one place.",
+  "hq": "How do I price a handmade item?",
+  "hp": [
+   "Add materials, labor and overhead to get your cost. Double it for a wholesale price, then double that for retail, and check the result after selling fees.",
+   "Fees matter. On a $20 Etsy sale to a US buyer, the 6.5% transaction fee ($1.30), payment processing of 3% + $0.25 ($0.85) and the $0.20 listing fee come to $2.35, before any ads or shipping."
+  ],
+  "faq": [
+   [
+    "Can I change the Etsy fees?",
+    "Yes. Every rate is editable, and you can add your own sales channels."
+   ],
+   [
+    "Does it work for batches?",
+    "Yes. Build a recipe per item or per batch, for example one soap base that makes 12 bars."
+   ]
+  ]
+ },
+ {
+  "slug": "real-estate-agent-crm-spreadsheet",
+  "n": "Real Estate Agent CRM & Transaction Tracker",
+  "cat": "Service business",
+  "etsy": "https://www.etsy.com/listing/4643193728/real-estate-agent-crm-excel-google",
+  "img": "https://i.etsystatic.com/69259797/r/il/39da1d/9109252379/il_794xN.9109252379_mjuj.jpg",
+  "title": "Real Estate Agent CRM Spreadsheet (Excel, Google Sheets)",
+  "desc": "Realtor CRM spreadsheet with leads, follow-ups, transaction deadlines, commission splits and caps, mileage and GCI goals. Excel and Google Sheets, no subscription.",
+  "h1": "Real Estate Agent CRM Spreadsheet with Transaction and Commission Tracker",
+  "intro": "Leads, deals and commission in one file, for agents who want to own their data and skip another monthly CRM bill.",
+  "feat": [
+   "Follow-up dates and a Today page that lists overdue items first",
+   "Inspection, appraisal, financing and closing deadlines from the contract date",
+   "Commission after referral fee, brokerage split, yearly cap and deal fees",
+   "Pipeline by stage with weighted GCI",
+   "Lead source report with cost per lead and cost per closing",
+   "Birthday and home anniversary messages ready to copy",
+   "Expenses and mileage with the IRS rate by date"
+  ],
+  "for": "Solo US agents and realtors who handle their own follow-ups, deadlines and records.",
+  "hq": "How do I work out my take-home commission?",
+  "hp": [
+   "Start with gross commission income (GCI): sale price × your side's commission rate. Take off any referral fee, then the brokerage split, then transaction fees.",
+   "Example: a $400,000 sale at 2.5% gives a GCI of $10,000. On an 80/20 split with a $300 transaction fee you keep $7,700 before tax. Once you reach your yearly cap, the brokerage share stops."
+  ],
+  "faq": [
+   [
+    "Will old deals change if my split changes?",
+    "No. Add the new split, cap or fee with a start date, and earlier deals keep the old numbers."
+   ],
+   [
+    "How many clients can it hold?",
+    "Up to 1,000 clients, 500 deals and 1,500 showings."
+   ]
+  ]
+ },
+ {
+  "slug": "lash-salon-client-tracker",
+  "n": "Lash & Salon Client Tracker",
+  "cat": "Service business",
+  "etsy": "https://www.etsy.com/listing/4643101018/lash-client-tracker-excel-google-sheets",
+  "img": "https://i.etsystatic.com/69259797/r/il/243481/9060707846/il_794xN.9060707846_8c1p.jpg",
+  "title": "Salon & Lash Client Tracker Spreadsheet (Excel, Sheets)",
+  "desc": "Lash and salon client tracker with lash maps, patch tests, fill reminders, packages, gift cards, team commission and tips. Excel and Google Sheets.",
+  "h1": "Lash and Salon Client Tracker Spreadsheet",
+  "intro": "Client records, bookings and money for a lash studio or small salon, kept together so each booking updates the client card, team pay and reports.",
+  "feat": [
+   "Client card with allergies, patch test, last lash map and recent visits",
+   "List of fills that are due or overdue",
+   "Rebooking, reminder and aftercare texts ready to copy",
+   "Prepaid packages and gift cards that count down",
+   "Commission and tips for each team member",
+   "Retail stock, supplies and tax set-aside",
+   "Room for 1,000 clients and 4,000 appointments"
+  ],
+  "for": "Lash artists, solo beauty professionals and small salons with a few team members.",
+  "hq": "What should a lash client record include?",
+  "hp": [
+   "Keep the client's contact details, allergies, patch test date and result, curl, length, diameter and style, lash map, adhesive used, and the date of each visit.",
+   "Recording the map and lengths means you can repeat a set the client liked. Adding your usual fill interval to the last visit, often two to three weeks, gives the next fill date."
+  ],
+  "faq": [
+   [
+    "Does it send texts automatically?",
+    "No. It writes the message for you, and you copy it into your phone."
+   ],
+   [
+    "Can clients book online with it?",
+    "No. It does not connect to a booking app. You log each booking yourself."
+   ]
+  ]
+ },
+ {
+  "slug": "pto-tracker-spreadsheet",
+  "n": "PTO & Attendance Tracker",
+  "cat": "Service business",
+  "etsy": "https://www.etsy.com/listing/4639164877/pto-tracker-spreadsheet-excel-google",
+  "img": "https://i.etsystatic.com/69259797/r/il/58b542/9080090375/il_794xN.9080090375_6dli.jpg",
+  "title": "Employee PTO Tracker Spreadsheet 2027 (Excel, Sheets)",
+  "desc": "PTO tracker spreadsheet for up to 50 employees. Accruals, sick leave, carryover, team calendar and attendance points. Excel and Google Sheets.",
+  "h1": "Employee PTO Tracker Spreadsheet with Accruals and Attendance",
+  "intro": "Set your PTO rules once, log each request, and see balances, the team calendar and attendance points without HR software.",
+  "feat": [
+   "PTO, sick and personal balances for up to 50 employees",
+   "Accrual up front, per pay period or per hour worked",
+   "Tiers by years of service, waiting period, carryover cap and maximum balance",
+   "Monthly team calendar showing who is off",
+   "One-page statement for each employee to sign",
+   "Attendance points that expire after the days you choose",
+   "2027 US holidays already filled in"
+  ],
+  "for": "US small business owners, office managers and shop managers who still count PTO by hand.",
+  "hq": "How do I calculate PTO accrual per pay period?",
+  "hp": [
+   "Divide the yearly PTO hours by the number of pay periods. For 80 hours a year paid every two weeks: 80 ÷ 26 = 3.08 hours per paycheck. For semi-monthly pay: 80 ÷ 24 = 3.33 hours.",
+   "For hourly accrual, divide hours worked by the rate in your policy. At 1 hour for every 30 worked, 120 hours worked earns 4 hours."
+  ],
+  "faq": [
+   [
+    "Can part-time staff earn PTO by hours worked?",
+    "Yes. Enter their hours and the file adds 1 hour for every X hours worked, using your own rate."
+   ],
+   [
+    "Does it follow my state's sick leave law?",
+    "You set the rules yourself. It is a tracking tool, not legal advice, so please check your state and city requirements."
+   ]
+  ]
+ },
+ {
+  "slug": "budget-spreadsheet",
+  "n": "Budget Planner Pro",
+  "cat": "Money & planning",
+  "etsy": "https://www.etsy.com/listing/4626569441/budget-planner-spreadsheet-google-sheets",
+  "img": "https://i.etsystatic.com/69259797/r/il/7fa6d1/8934766822/il_794xN.8934766822_dzke.jpg",
+  "title": "Monthly Budget Spreadsheet for Google Sheets and Excel",
+  "desc": "Monthly budget spreadsheet with bill calendar, debt payoff, savings goals and net worth. Works for biweekly paychecks. Google Sheets and Excel.",
+  "h1": "Monthly Budget Spreadsheet for Google Sheets and Excel",
+  "intro": "A household budget that shows what came in, what went out and which bills are next, with debt, savings and net worth in the same file.",
+  "feat": [
+   "Budget vs actual for every category",
+   "50/30/20 check for needs, wants and savings",
+   "Bill and spending calendar with overdue alerts",
+   "Snowball or avalanche debt payoff",
+   "Savings goals and month-by-month net worth",
+   "Yearly overview with charts",
+   "Up to 3,000 transactions"
+  ],
+  "for": "Households and individuals who want one budget file with no app subscription and no bank connection.",
+  "hq": "How does the 50/30/20 budget work?",
+  "hp": [
+   "Put about 50% of take-home pay toward needs, 30% toward wants and 20% toward savings and extra debt payments. On $4,000 a month that is $2,000, $1,200 and $800.",
+   "If you are paid every two weeks you get 26 paychecks a year, so two months have three. Budget on two paychecks a month and treat the extra ones as savings or debt money."
+  ],
+  "faq": [
+   [
+    "Does it connect to my bank?",
+    "No. You type your own income and expenses, so no bank login is needed."
+   ],
+   [
+    "Can I rename the categories?",
+    "Yes. US categories are ready to use and you can rename them."
+   ]
+  ]
+ },
+ {
+  "slug": "debt-payoff-spreadsheet",
+  "n": "Debt Payoff Planner",
+  "cat": "Money & planning",
+  "etsy": "https://www.etsy.com/listing/4631214157/debt-payoff-planner-spreadsheet-debt",
+  "img": "https://i.etsystatic.com/69259797/r/il/2a6b40/8972520978/il_794xN.8972520978_79n5.jpg",
+  "title": "Debt Payoff Spreadsheet: Snowball vs Avalanche (Excel)",
+  "desc": "Debt payoff spreadsheet that compares snowball and avalanche, shows your debt-free date and tracks progress on a 100-square grid. Excel and Google Sheets.",
+  "h1": "Debt Payoff Spreadsheet: Snowball and Avalanche Calculator",
+  "intro": "List your debts, pick a method and see the month you will be debt free. A 100-square grid fills in as you pay, so progress is easy to see.",
+  "feat": [
+   "Snowball, avalanche, custom order and minimum payments side by side",
+   "Debt-free date and total interest for each method",
+   "Up to 20 debts and a plan of up to 300 months",
+   "One-time extra payments such as a tax refund",
+   "Progress grid and milestones you can print",
+   "Payment log that keeps your balance up to date"
+  ],
+  "for": "Anyone paying off credit cards, student loans, car loans or medical bills who wants a clear monthly plan.",
+  "hq": "Is snowball or avalanche better?",
+  "hp": [
+   "Avalanche pays the highest APR first and costs the least interest. Snowball pays the smallest balance first and gives you an early win. Choose avalanche to save the most, or snowball if quick progress keeps you going.",
+   "Extra money matters in both. A $5,000 card at 22% APR takes about 34 months at $200 a month, and about 20 months at $300."
+  ],
+  "faq": [
+   [
+    "How exact are the figures?",
+    "Interest is estimated monthly (APR ÷ 12). Lenders may calculate it daily, so update balances from your statements."
+   ],
+   [
+    "How many debts can I add?",
+    "Up to 20."
+   ]
+  ]
+ },
+ {
+  "slug": "savings-challenge-tracker",
+  "n": "Savings Challenge & Sinking Funds Tracker",
+  "cat": "Money & planning",
+  "etsy": "https://www.etsy.com/listing/4642330331/savings-challenge-tracker-excel-google",
+  "img": "https://i.etsystatic.com/69259797/r/il/7c0199/9102866281/il_794xN.9102866281_hbbh.jpg",
+  "title": "Savings Challenge & Sinking Funds Tracker (Excel)",
+  "desc": "Savings tracker spreadsheet with 52 week, 100 envelope, $5K and $10K challenges plus repeating sinking funds. Printable charts. Excel and Google Sheets.",
+  "h1": "Savings Challenge and Sinking Funds Tracker Spreadsheet",
+  "intro": "Run savings challenges and sinking funds together, and see whether each one is ahead or behind and how much to save from each paycheck.",
+  "feat": [
+   "9 challenge types, including 52 week, 100 envelope, $5K and $10K",
+   "Up to 4 challenges running at once",
+   "Up to 50 savings goals and sinking funds",
+   "Repeating bills that roll to the next due date",
+   "No-spend year on one page",
+   "Printable 100-box chart to color in"
+  ],
+  "for": "Savers who like a challenge, and families setting money aside for holidays, insurance and car repairs.",
+  "hq": "How much do the popular savings challenges save?",
+  "hp": [
+   "The 52 week challenge saves $1,378: you put away $1 in week 1, $2 in week 2 and so on up to $52. The 100 envelope challenge saves $5,050, from envelopes numbered $1 to $100.",
+   "A sinking fund is simpler: divide the bill by the paychecks left. A $600 insurance bill due in 12 paychecks needs $50 from each one."
+  ],
+  "faq": [
+   [
+    "Does it connect to my bank?",
+    "No. You log each deposit yourself."
+   ],
+   [
+    "Can I print a challenge chart?",
+    "Yes. Pick a challenge and a base amount, then print the chart on Letter paper."
+   ]
+  ]
+ },
+ {
+  "slug": "2027-planner-spreadsheet",
+  "n": "2027 Planner",
+  "cat": "Money & planning",
+  "etsy": "https://www.etsy.com/listing/4639128296/2027-planner-spreadsheet-excel-google",
+  "img": "https://i.etsystatic.com/69259797/r/il/5fba4f/9031996214/il_794xN.9031996214_laf9.jpg",
+  "title": "2027 Planner Spreadsheet with US Holidays (Excel, Sheets)",
+  "desc": "2027 planner for Google Sheets and Excel with US federal holidays, PTO planner, habit tracker and goals. See the 2027 federal holiday dates.",
+  "h1": "2027 Planner Spreadsheet for Google Sheets and Excel",
+  "intro": "A full-year planner with the 2027 US federal holidays filled in. Add a plan once and it appears in the month, week and year views.",
+  "feat": [
+   "Printable month, week and year calendars",
+   "PTO planner that finds 4 to 6 day weekends",
+   "Up to 1,000 plans with weekly, monthly or yearly repeats",
+   "Up to 10 habits with scores and streaks",
+   "Up to 20 goals compared with the time used",
+   "Time off log with half days"
+  ],
+  "for": "Anyone who plans on a computer and wants a calendar, to-do list and PTO planner in one file.",
+  "hq": "When are the 2027 US federal holidays?",
+  "hp": [
+   "Three of the holidays fall on a weekend in 2027, so the day off for most federal workers moves to the Friday before or the Monday after."
+  ],
+  "faq": [
+   [
+    "Can I start the week on Monday?",
+    "Yes. Choose Sunday or Monday in Settings."
+   ],
+   [
+    "Are school breaks included?",
+    "Example breaks are included. Replace them with your own school district's dates."
+   ]
+  ],
+  "table": {
+   "head": [
+    "Holiday",
+    "Date in 2027",
+    "Day observed"
+   ],
+   "rows": [
+    [
+     "New Year's Day",
+     "Fri, Jan 1",
+     "Fri, Jan 1"
+    ],
+    [
+     "Martin Luther King Jr. Day",
+     "Mon, Jan 18",
+     "Mon, Jan 18"
+    ],
+    [
+     "Presidents' Day",
+     "Mon, Feb 15",
+     "Mon, Feb 15"
+    ],
+    [
+     "Memorial Day",
+     "Mon, May 31",
+     "Mon, May 31"
+    ],
+    [
+     "Juneteenth",
+     "Sat, Jun 19",
+     "Fri, Jun 18"
+    ],
+    [
+     "Independence Day",
+     "Sun, Jul 4",
+     "Mon, Jul 5"
+    ],
+    [
+     "Labor Day",
+     "Mon, Sep 6",
+     "Mon, Sep 6"
+    ],
+    [
+     "Columbus Day",
+     "Mon, Oct 11",
+     "Mon, Oct 11"
+    ],
+    [
+     "Veterans Day",
+     "Thu, Nov 11",
+     "Thu, Nov 11"
+    ],
+    [
+     "Thanksgiving",
+     "Thu, Nov 25",
+     "Thu, Nov 25"
+    ],
+    [
+     "Christmas Day",
+     "Sat, Dec 25",
+     "Fri, Dec 24"
+    ]
+   ]
+  }
+ },
+ {
+  "slug": "wedding-planner-spreadsheet",
+  "n": "Wedding Planner",
+  "cat": "Money & planning",
+  "etsy": "https://www.etsy.com/listing/4639126260/wedding-planner-spreadsheet-excel-google",
+  "img": "https://i.etsystatic.com/69259797/r/il/25bc22/9031954090/il_794xN.9031954090_tqbw.jpg",
+  "title": "Wedding Planner Spreadsheet: Budget, Guests, Seating",
+  "desc": "Wedding planner spreadsheet with budget, guest list, RSVP, seating plan, vendor comparison and day-of timeline. Google Sheets and Excel.",
+  "h1": "Wedding Planner Spreadsheet with Budget, Guest List and Seating Chart",
+  "intro": "Nineteen connected tabs for planning a wedding yourselves. Enter a guest, vendor or payment once and the budget, meal counts and seating plan update.",
+  "feat": [
+   "Budget by event and category with over-budget alerts",
+   "Guest list with RSVPs, meals, gifts and thank-you notes",
+   "Seating plan for up to 60 tables",
+   "Vendor quotes compared side by side",
+   "Checklist with due dates counted back from each event",
+   "Day-of timeline, hotel blocks and packing list",
+   "7 ready-to-send messages"
+  ],
+  "for": "Couples planning their own wedding, with or without a coordinator.",
+  "hq": "How do I split a wedding budget?",
+  "hp": [
+   "Start with the guest count, because food, drink, rentals and stationery all grow with it. Divide your total by the number of guests for a quick check: $25,000 for 100 guests is $250 each, covering everything.",
+   "Then give each category a limit, keep 5% to 10% back for surprises, and record deposits and balances separately so nothing falls due unnoticed."
+  ],
+  "faq": [
+   [
+    "Can two people use it together?",
+    "Yes. Share your Google Sheets copy with your partner and work in it together."
+   ],
+   [
+    "Can it handle more than one event?",
+    "Yes. Invite each guest to the events they are coming to, and budget by event."
+   ]
+  ]
+ },
+ {
+  "slug": "small-business-spreadsheet-bundle",
+  "n": "Small Business Starter Bundle",
+  "cat": "Small business",
+  "etsy": "https://www.etsy.com/listing/4642368009/small-business-bundle-excel-google",
+  "img": "https://i.etsystatic.com/69259797/r/il/8b3ae7/9055389414/il_794xN.9055389414_auey.jpg",
+  "title": "Small Business Spreadsheet Bundle: 4 Excel Templates",
+  "desc": "Four spreadsheets for product businesses: pricing calculator, inventory tracker, wholesale orders and Schedule C tax. Excel and Google Sheets.",
+  "h1": "Small Business Spreadsheet Bundle: Pricing, Inventory, Wholesale and Tax",
+  "intro": "Four separate templates for running a small product business in the US. Use one or all of them.",
+  "feat": [
+   "Product Pricing Calculator: cost, price and profit per channel",
+   "Inventory & Sales Tracker Pro: stock, reorders, bin locations and sales",
+   "Wholesale Order Tracker & Line Sheet: orders, invoices and payments",
+   "Quarterly Tax & Schedule C Tracker: expenses, mileage and estimated tax",
+   "START HERE PDF with a Google Sheets copy link for each file"
+  ],
+  "for": "New and growing US makers, online sellers and craft vendors.",
+  "hq": "What spreadsheets does a small product business need?",
+  "hp": [
+   "Start with pricing, so each sale makes money. Next, track stock so you do not run out or overbuy, then keep income and expenses sorted for taxes. Add a wholesale tracker once shops start ordering from you.",
+   "You can do all of this in one large file, but separate files are easier to open, fix and share."
+  ],
+  "faq": [
+   [
+    "Are the four files linked?",
+    "No. Each one works on its own, so you can start with the one you need most."
+   ],
+   [
+    "Can I buy them one at a time?",
+    "Yes. Each template also has its own listing in our Etsy shop."
+   ]
+  ],
+  "parts": [
+   "handmade-pricing-calculator",
+   "inventory-spreadsheet",
+   "wholesale-line-sheet-template",
+   "schedule-c-spreadsheet"
+  ]
+ },
+ {
+  "slug": "2027-budget-bundle",
+  "n": "2027 Money Reset Bundle",
+  "cat": "Money & planning",
+  "etsy": "https://www.etsy.com/listing/4642369073/2027-budget-planner-bundle-excel-google",
+  "img": "https://i.etsystatic.com/69259797/r/il/7ea660/9103215411/il_794xN.9103215411_cq6p.jpg",
+  "title": "2027 Budget Spreadsheet Bundle: Budget, Debt, Planner",
+  "desc": "2027 budget bundle with a monthly budget planner, debt payoff planner and 2027 calendar planner. Excel and Google Sheets, no subscription.",
+  "h1": "2027 Budget Spreadsheet Bundle: Budget, Debt Payoff and Planner",
+  "intro": "Three templates for getting your money and your calendar in order for the new year.",
+  "feat": [
+   "Budget Planner Pro: monthly budget, bills, savings goals and net worth",
+   "Debt Payoff Planner: snowball and avalanche side by side",
+   "2027 Planner: calendars, US holidays, PTO planner, habits and goals",
+   "START HERE PDF with a Google Sheets copy link for each file"
+  ],
+  "for": "Households making a fresh start with money in 2027.",
+  "hq": "How do I start a budget for the new year?",
+  "hp": [
+   "List your take-home pay and fixed bills, then look at the last two or three months of spending to set realistic limits. Put yearly costs such as insurance and gifts in the plan as monthly amounts.",
+   "Next, decide one extra payment toward debt or savings, and check the numbers once a week. A short weekly check is easier to keep up than a long monthly one."
+  ],
+  "faq": [
+   [
+    "Are the three files linked?",
+    "No. Each one works on its own."
+   ],
+   [
+    "Can I use it after 2027?",
+    "The budget and debt planners are not tied to a year. The planner is made for 2027."
+   ]
+  ],
+  "parts": [
+   "budget-spreadsheet",
+   "debt-payoff-spreadsheet",
+   "2027-planner-spreadsheet"
+  ]
+ }
+]

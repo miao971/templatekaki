@@ -1,9 +1,9 @@
 """Build the SEO pages for templatekaki.pages.dev.
 
 Run from the repo root:  python3 tools/build.py
-Edits products in data/products.json; prices stay in the PRICE map in index.html.
+Products: data/products.json (Malaysia, Shopee) and data/us.json (US editions, Etsy); prices stay in the PRICE map in index.html.
 Writes: index.html (head tags, product array, static cards), templates/<slug>/index.html,
-custom-excel-template/index.html, sitemap.xml, robots.txt, llms.txt.
+custom-excel-template/index.html, us/index.html, us/<slug>/index.html, sitemap.xml, robots.txt, llms.txt.
 """
 import json, re, html, datetime, pathlib
 
@@ -12,6 +12,19 @@ SITE = "https://templatekaki.pages.dev/"
 SHOP = "https://shopee.com.my/templatekakimy"
 TODAY = datetime.date.today().isoformat()
 E = html.escape
+ETSY = "https://www.etsy.com/shop/TemplateKakiMY"
+_sm = ROOT / "sitemap.xml"
+OLD = dict(re.findall(r"<loc>(.*?)</loc><lastmod>(.*?)</lastmod>", _sm.read_text(encoding="utf-8"))) if _sm.exists() else {}
+MOD = {}
+
+
+def put(path, text):
+    """Write a page; its sitemap date only moves when the page really changed."""
+    f = ROOT / path / "index.html"
+    same = f.exists() and f.read_text(encoding="utf-8") == text
+    MOD[SITE + path] = OLD.get(SITE + path, TODAY) if same else TODAY
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(text, encoding="utf-8")
 
 P = json.loads((ROOT / "data/products.json").read_text(encoding="utf-8"))
 idx = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -212,13 +225,123 @@ def custom_page():
 written = []
 for p in P:
     path, h = product_page(p)
-    (ROOT / path).mkdir(parents=True, exist_ok=True)
-    (ROOT / path / "index.html").write_text(h, encoding="utf-8")
+    put(path, h)
     written.append(path)
 path, h = custom_page()
-(ROOT / path).mkdir(parents=True, exist_ok=True)
-(ROOT / path / "index.html").write_text(h, encoding="utf-8")
+put(path, h)
 written.append(path)
+
+# ---------- US editions (sold on Etsy) ----------
+US = json.loads((ROOT / "data/us.json").read_text(encoding="utf-8"))
+US_CSS = """
+.shot{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}.tw{overflow-x:auto}
+main section p{margin:0 0 12px}.rel img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;margin-bottom:10px}main h2+h3{margin-top:0}"""
+
+
+def us_page(title, desc, path, body, schema, img, up):
+    url = SITE + path
+    return f"""<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="TemplateKaki MY">
+<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">
+<meta property="og:image" content="{img}"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>{CSS}{US_CSS}</style>
+{ld(schema)}
+</head>
+<body>
+<header><div class="wrap">
+<nav><a class="logo" href="{up}us/"><i>TK</i>TemplateKaki MY</a><div class="links"><a href="{up}us/">US templates</a><a href="{ETSY}" rel="noopener">Etsy shop</a><a href="{up}">Malaysia site</a></div></nav>
+{body}
+<footer><div class="wrap">TemplateKaki MY · Excel &amp; Google Sheets templates · <a href="{ETSY}" rel="noopener">TemplateKakiMY on Etsy</a> · <a href="mailto:templatekaki@gmail.com">templatekaki@gmail.com</a></div></footer>
+</body>
+</html>
+"""
+
+
+def us_cards(items, pre):
+    return "".join(f'<a href="{pre}{r["slug"]}/"><img src="{r["img"]}" alt="{E(r["h1"])}" width="794" height="596" loading="lazy"><strong>{E(r["n"])}</strong><small>{E(r["intro"])}</small></a>' for r in items)
+
+
+def us_product(p):
+    path = f"us/{p['slug']}/"
+    bundle = "parts" in p
+    feats = "".join(f"<li>{E(f)}</li>" for f in p["feat"])
+    answer = "".join(f"<p>{E(x)}</p>" for x in p["hp"])
+    if "table" in p:
+        t = p["table"]
+        answer += ('<div class="tw"><table><thead><tr>' + "".join(f"<th>{E(c)}</th>" for c in t["head"]) + "</tr></thead><tbody>"
+                   + "".join("<tr>" + "".join(f"<td>{E(c)}</td>" for c in r) + "</tr>" for r in t["rows"]) + "</tbody></table></div>")
+    faq = p["faq"] + [
+        ["Does it work in both Excel and Google Sheets?", "Yes. You get Excel files for Microsoft Excel 2010 or newer, and a PDF with a link to make your own Google Sheets copy. There are no macros or add-ons."],
+        ["How do I get the file?", "Buy it on Etsy and download it from your Etsy purchases right after payment. Nothing is shipped."]]
+    faqs = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in faq)
+    by = {r["slug"]: r for r in US}
+    rel = [by[x] for x in p["parts"]] if bundle else [r for r in US if r["cat"] == p["cat"] and r is not p][:3]
+    many = "Each file opens" if bundle else "Opens"
+    body = f"""<div class="hero">
+<div class="crumb"><a href="../">US templates</a> › {E(p['cat'])} › {E(p['n'])}</div>
+<h1>{E(p['h1'])}</h1>
+<p>{E(p['intro'])}</p>
+<div class="cta"><a class="btn b1" href="{p['etsy']}" rel="noopener">See price on Etsy</a><a class="btn b2" href="{ETSY}" rel="noopener">Visit the Etsy shop</a></div>
+</div></div></header>
+<main class="wrap">
+<section><a href="{p['etsy']}" rel="noopener"><img class="shot" src="{p['img']}" alt="{E(p['h1'])}" width="794" height="596"></a></section>
+<section><h2>What's inside</h2><ul class="f">{feats}</ul></section>
+<section><h2>{E(p['hq'])}</h2>{answer}</section>
+<section><h2>Who it's for</h2><p>{E(p['for'])}</p></section>
+<section><h2>Good to know</h2><ul class="f"><li>{many} with sample data (Demo Mode), so you can see it working before you type anything.</li><li>A How To Use sheet walks you through set-up.</li><li>US dollars, US date formats and Letter paper by default.</li><li>One-time purchase on Etsy, no subscription.</li></ul></section>
+<section><h2>Questions</h2>{faqs}</section>
+<section><h2>{"Templates in this bundle" if bundle else "Related templates"}</h2><div class="rel">{us_cards(rel, "../")}</div></section>
+</main>"""
+    ans = " ".join(p["hp"])
+    if "table" in p:
+        ans += " " + "; ".join(f"{a}: {b} (observed {c})" if b != c else f"{a}: {b}" for a, b, c in p["table"]["rows"]) + "."
+    schema = {"@context": "https://schema.org", "@graph": [ORG,
+        {"@type": "ItemPage", "name": p["h1"], "url": SITE + path, "description": p["desc"], "inLanguage": "en-US",
+         "primaryImageOfPage": p["img"], "publisher": {"@id": SITE + "#org"},
+         "mainEntity": {"@type": "CreativeWork", "name": p["n"], "description": p["intro"], "image": p["img"],
+                        "url": p["etsy"], "creator": {"@id": SITE + "#org"}}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "US templates", "item": SITE + "us/"},
+            {"@type": "ListItem", "position": 2, "name": p["n"], "item": SITE + path}]},
+        {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in [[p["hq"], ans]] + faq]}]}
+    return path, us_page(p["title"], p["desc"], path, body, schema, p["img"], "../../")
+
+
+def us_hub():
+    path = "us/"
+    title = "Excel & Google Sheets Templates on Etsy | TemplateKakiMY"
+    desc = (f"{len(US)} spreadsheet templates for US small businesses and households: inventory, Schedule C, CRM, PTO, budget, "
+            "wedding and 2027 planner. Excel and Google Sheets.")
+    cats = list(dict.fromkeys(p["cat"] for p in US))
+    secs = "".join(f'<section><h2>{E(c)}</h2><div class="rel">{us_cards([p for p in US if p["cat"] == c], "")}</div></section>' for c in cats)
+    body = f"""<div class="hero">
+<h1>Excel and Google Sheets Templates for Small Business and Home</h1>
+<p>TemplateKakiMY is an Etsy shop for spreadsheet templates set up for the US. Every file opens with sample data, includes a How To Use sheet and runs without macros. The operations templates are designed by a working warehouse manager.</p>
+<div class="cta"><a class="btn b1" href="{ETSY}" rel="noopener">Visit the Etsy shop</a></div>
+</div></div></header>
+<main class="wrap">{secs}</main>"""
+    schema = {"@context": "https://schema.org", "@graph": [ORG,
+        {"@type": "CollectionPage", "name": title, "url": SITE + path, "description": desc, "inLanguage": "en-US",
+         "mainEntity": {"@type": "ItemList", "itemListElement": [
+             {"@type": "ListItem", "position": i + 1, "url": f"{SITE}us/{p['slug']}/", "name": p["n"]} for i, p in enumerate(US)]}}]}
+    return path, us_page(title, desc, path, body, schema, US[0]["img"], "../")
+
+
+for path, h in [us_hub()] + [us_product(p) for p in US]:
+    put(path, h)
+    written.append(path)
 
 # ---------- home page ----------
 home_desc = ("Malaysian Excel and Google Sheets templates: payroll with EPF, SOCSO and PCB, leave, invoices, "
@@ -255,13 +378,13 @@ for p in P:
                  f'<div class="tags">{tags}</div><p>{E(p["d"])}</p><div class="price">{E(prices(p))}</div>'
                  f'<div class="buy">{buys}<a class="btn alt" href="templates/{p["slug"]}/">Details</a></div></article>')
 idx = replace_between(idx, "<!-- CARDS-START -->", "<!-- CARDS-END -->", "\n" + "\n".join(cards) + "\n")
-(ROOT / "index.html").write_text(idx, encoding="utf-8")
+put("", idx)
 
 # ---------- sitemap, robots, llms.txt ----------
 urls = [SITE] + [SITE + w for w in written]
 (ROOT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    + "".join(f"  <url><loc>{u}</loc><lastmod>{MOD[u]}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
 (ROOT / "robots.txt").write_text(
     "User-agent: *\nAllow: /\nDisallow: /tools/\nDisallow: /data/\n\n"
     "# AI search engines are welcome to read and cite this site\n"
@@ -274,6 +397,9 @@ llms = ["# TemplateKaki MY", "",
         "(sold through Shopee Malaysia: " + SHOP + "). Custom templates from RM49.90.", "", "## Templates"]
 for p in P:
     llms.append(f"- [{p['n']}]({SITE}templates/{p['slug']}/): {p['d']} Price: {prices(p)}.")
+llms += ["", "## US editions (sold on Etsy: " + ETSY + ")"]
+for p in US:
+    llms.append(f"- [{p['n']}]({SITE}us/{p['slug']}/): {p['desc']} Buy: {p['etsy']}")
 llms += ["", "## Services", f"- [Custom Excel & Google Sheets templates]({SITE}custom-excel-template/): Basic RM49.90, Standard RM99.90, Advanced RM199.90."]
 (ROOT / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
 print("pages:", len(written), "| urls in sitemap:", len(urls))
