@@ -234,6 +234,7 @@ written.append(path)
 # ---------- US editions (sold on Etsy) ----------
 US = json.loads((ROOT / "data/us.json").read_text(encoding="utf-8"))
 US_CSS = """
+.ed{background:#f5b52e;color:#1d1503;font-size:14px;padding:8px 0}
 .shot{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}.tw{overflow-x:auto}
 main section p{margin:0 0 12px}.rel img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;margin-bottom:10px}main h2+h3{margin-top:0}"""
@@ -259,8 +260,9 @@ def us_page(title, desc, path, body, schema, img, up):
 {ld(schema)}
 </head>
 <body>
+<div class="ed"><div class="wrap"><strong>US edition</strong> · US dollars, sold on Etsy. In Malaysia? <a href="{up}">See our Malaysian templates (RM)</a></div></div>
 <header><div class="wrap">
-<nav><a class="logo" href="{up}us/"><i>TK</i>TemplateKaki MY</a><div class="links"><a href="{up}us/">US templates</a><a href="{ETSY}" rel="noopener">Etsy shop</a><a href="{up}">Malaysia site</a></div></nav>
+<nav><a class="logo" href="{up}us/"><i>TK</i>TemplateKaki MY</a><div class="links"><a href="{up}us/">US templates</a><a href="{ETSY}" rel="noopener">Etsy shop</a></div></nav>
 {body}
 <footer><div class="wrap">TemplateKaki MY · Excel &amp; Google Sheets templates · <a href="{ETSY}" rel="noopener">TemplateKakiMY on Etsy</a> · <a href="mailto:templatekaki@gmail.com">templatekaki@gmail.com</a></div></footer>
 </body>
