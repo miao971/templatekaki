@@ -23,6 +23,11 @@
 - [Debt Payoff Planner](https://templatekaki.pages.dev/templates/debt-payoff-planner-excel/): See when each loan and card is paid off and how much interest you save. Price: RM3.99.
 - [Investment Portfolio Tracker](https://templatekaki.pages.dev/templates/investment-portfolio-tracker-excel/): All your assets across platforms in one view. Live prices in Google Sheets. Price: RM7.99.
 
+## Free tools
+- [OT & Salary Calculator Malaysia](https://templatekaki.pages.dev/ot-calculator-malaysia/): Free OT calculator for Malaysia. Work out overtime, rest day and public holiday pay, then EPF, SOCSO, EIS, PCB and take-home pay. No sign-up.
+- [Kalkulator OT & Gaji Malaysia](https://templatekaki.pages.dev/ms/kalkulator-ot-gaji/): Kalkulator OT percuma. Kira kerja lebih masa, hari rehat dan cuti umum, kemudian KWSP, PERKESO, SIP, PCB dan gaji bersih. Tak perlu daftar.
+- [马来西亚 OT 和薪水计算器](https://templatekaki.pages.dev/zh/ot-calculator/): 免费马来西亚 OT 计算器。算出加班、休息日和公共假期工资，再扣 EPF、SOCSO、EIS、PCB，马上看到实领工资。不用注册。
+
 ## US editions (sold on Etsy: https://www.etsy.com/shop/TemplateKakiMY)
 - [Inventory & Sales Tracker Pro](https://templatekaki.pages.dev/us/inventory-spreadsheet/): Inventory spreadsheet for small shops, makers and resellers. Live stock, reorder list, bin locations, shelf labels and profit by sales channel. Excel and Google Sheets. Buy: https://www.etsy.com/listing/4626606853/inventory-spreadsheet-excel-google
 - [Wholesale Order Tracker & Line Sheet](https://templatekaki.pages.dev/us/wholesale-line-sheet-template/): Wholesale line sheet template with order tracker, invoices, packing slips, Net 30 payments and reorder follow-ups. For makers selling to shops. Excel and Google Sheets. Buy: https://www.etsy.com/listing/4627307907/wholesale-order-tracker-spreadsheet-line

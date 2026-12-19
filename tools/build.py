@@ -144,6 +144,8 @@ def product_page(p):
     faqs = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in faq)
     rel = [r for r in P if r["cat"] == p["cat"] and r is not p][:3] or [r for r in P if r is not p][:3]
     rels = "".join(f'<a href="../{r["slug"]}/"><strong>{E(r["n"])}</strong><small>{E(r["d"])}</small></a>' for r in rel)
+    calc = ('<p>Only need one person\'s pay? Try our free <a href="../../ot-calculator-malaysia/">OT and salary calculator</a>.</p>'
+            if p["slug"] == "payroll-template-malaysia" else "")
     body = f"""<div class="hero">
 <div class="crumb"><a href="../../">Home</a> › <a href="../../#shop">{E(p['cat'])}</a> › {E(p['n'])}</div>
 <h1>{E(p['h1'])}</h1>
@@ -152,7 +154,7 @@ def product_page(p):
 <div class="cta">{buttons}</div>
 </div></div></header>
 <main class="wrap">
-<section><h2>What's inside</h2><ul class="f">{feats}</ul></section>
+<section><h2>What's inside</h2><ul class="f">{feats}</ul>{calc}</section>
 <section><h2>Who it's for</h2><p>{E(p['for'])}</p></section>
 <section><h2>Good to know</h2><ul class="f">{goods}</ul></section>
 <section class="lang"><h2>Bahasa Melayu &amp; 中文</h2>
@@ -230,6 +232,14 @@ for p in P:
 path, h = custom_page()
 put(path, h)
 written.append(path)
+
+# ---------- free OT calculator (EN, BM, 中文) ----------
+import sys
+sys.path.insert(0, str(ROOT / "tools"))
+import calc_pages
+for path, h in calc_pages.build(page, SITE, ORG):
+    put(path, h)
+    written.append(path)
 
 # ---------- US editions (sold on Etsy) ----------
 US = json.loads((ROOT / "data/us.json").read_text(encoding="utf-8"))
@@ -399,6 +409,7 @@ llms = ["# TemplateKaki MY", "",
         "(sold through Shopee Malaysia: " + SHOP + "). Custom templates from RM49.90.", "", "## Templates"]
 for p in P:
     llms.append(f"- [{p['n']}]({SITE}templates/{p['slug']}/): {p['d']} Price: {prices(p)}.")
+llms += ["", "## Free tools"] + [f"- [{t['h1']}]({SITE}{calc_pages.PATHS[k]}): {t['desc']}" for k, t in calc_pages.T.items()]
 llms += ["", "## US editions (sold on Etsy: " + ETSY + ")"]
 for p in US:
     llms.append(f"- [{p['n']}]({SITE}us/{p['slug']}/): {p['desc']} Buy: {p['etsy']}")
