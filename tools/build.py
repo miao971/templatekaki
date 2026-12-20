@@ -6,6 +6,7 @@ Writes: index.html (head tags, product array, static cards), templates/<slug>/in
 custom-excel-template/index.html, us/index.html, us/<slug>/index.html, sitemap.xml, robots.txt, llms.txt.
 """
 import json, re, html, datetime, pathlib
+from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://templatekaki.pages.dev/"
@@ -29,6 +30,27 @@ def put(path, text):
 P = json.loads((ROOT / "data/products.json").read_text(encoding="utf-8"))
 idx = (ROOT / "index.html").read_text(encoding="utf-8")
 PRICE = json.loads(re.search(r"const PRICE=(\{.*?\});", idx).group(1))
+
+
+WA = "60189726892"  # TemplateKaki WhatsApp; also set in LINKS in index.html
+WA_TEXT = {"en": "Hi TemplateKaki MY! I have a question.",
+           "ms": "Hai TemplateKaki MY! Saya ada soalan.",
+           "zh": "你好 TemplateKaki MY！我有问题想问。"}
+WA_LABEL = {"en": "WhatsApp us", "ms": "WhatsApp kami", "zh": "WhatsApp 我们"}
+
+
+def wa_url(text):
+    return f"https://wa.me/{WA}?text={quote(text, safe='')}"
+
+
+def wa_product(name):
+    return wa_url(f"Hi TemplateKaki MY! Saya berminat dengan / I'm interested in: {name}")
+
+
+def wa_float(url, lang="en"):
+    return (f'<a class="wa" href="{E(url)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">'
+            '<path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zM8 10.6a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6zm4 0a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6zm4 0a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z"/></svg>'
+            f'{WA_LABEL.get(lang[:2], WA_LABEL["en"])}</a>')
 
 
 def rm(x): return f"RM{x:.2f}"
@@ -87,10 +109,20 @@ details{background:var(--card);border:1px solid var(--line);border-radius:12px;p
 .tiers{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.tiers div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
 .tiers b{display:block;font:800 26px "Plus Jakarta Sans",sans-serif;color:var(--teal2)}
 footer{background:#07302d;color:#cfe8e3;padding:28px 0;font-size:15px;margin-top:30px}footer a{color:#fff}"""
+# Malaysian pages only: WhatsApp button and screenshots
+MY_CSS = """
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:24px;background:#25d366;color:#06281a;font:600 15px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px #0005}
+.wa:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.w{background:#25d366;color:#06281a}footer{padding-bottom:84px}
+.htop{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:32px;align-items:center}.htop img{width:100%;height:auto;border-radius:14px;display:block;box-shadow:0 16px 40px #0006}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.shots a{text-decoration:none}.shots img{width:100%;height:auto;border-radius:12px;display:block;margin-bottom:8px}.shots span{font-size:14px;color:var(--mute);display:block;line-height:1.4}
+@media(max-width:820px){.htop{grid-template-columns:minmax(0,1fr);gap:24px}.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 8px}.shots a{flex:0 0 82%;scroll-snap-align:center}}"""
 
 
-def page(title, desc, path, body, schema, lang="en"):
+def page(title, desc, path, body, schema, lang="en", wa=None, img=None):
     url = SITE + path
+    og = f'<meta property="og:image" content="{img}"><meta name="robots" content="max-image-preview:large">' if img else ""
+    card = "summary_large_image" if img else "summary"
+    wa = wa or wa_url(WA_TEXT.get(lang[:2], WA_TEXT["en"]))
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -101,17 +133,18 @@ def page(title, desc, path, body, schema, lang="en"):
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="TemplateKaki MY">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">
-<meta property="og:locale" content="en_MY"><meta name="twitter:card" content="summary">
+<meta property="og:locale" content="en_MY"><meta name="twitter:card" content="{card}">{og}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<style>{CSS}</style>
+<style>{CSS}{MY_CSS}</style>
 {ld(schema)}
 </head>
 <body>
 <header><div class="wrap">
 <nav><a class="logo" href="../../"><i>TK</i>TemplateKaki MY</a><div class="links"><a href="../../#shop">All templates</a><a href="../../custom-excel-template/">Custom</a><a href="../../#policies">Contact</a></div></nav>
 {body}
-<footer><div class="wrap">TemplateKaki MY · Excel &amp; Google Sheets templates made in Malaysia · <a href="mailto:templatekaki@gmail.com">templatekaki@gmail.com</a> · <a href="{SHOP}" rel="noopener">Shopee shop</a></div></footer>
+<footer><div class="wrap">TemplateKaki MY · Excel &amp; Google Sheets templates made in Malaysia · <a href="mailto:templatekaki@gmail.com">templatekaki@gmail.com</a> · <a href="{E(wa)}" target="_blank" rel="noopener">WhatsApp 018-972 6892</a> · <a href="{SHOP}" rel="noopener">Shopee shop</a></div></footer>
+{wa_float(wa, lang)}
 </body>
 </html>
 """.replace('href="../../custom-excel-template/"', 'href="../../custom-excel-template/"')
@@ -123,6 +156,11 @@ def product_page(p):
     buttons = "".join(
         f'<a class="btn {"b1" if i == 0 else "b2"}" href="{E(u)}" rel="noopener">Buy {E(v + " ") if v else ""}on Shopee</a>'
         for i, (v, u) in enumerate(shopee_links(p)))
+    wa = wa_product(p["n"])
+    buttons += f'<a class="btn w" href="{E(wa)}" target="_blank" rel="noopener">Ask on WhatsApp</a>'
+    im = f"../../img/{p['slug']}"
+    shots = "".join(f'<a href="{im}-{i}.webp"><img src="{im}-{i}.webp" alt="{E(a)}" width="1024" height="1024" loading="lazy"><span>{E(a)}</span></a>'
+                    for i, a in enumerate(p["alt"], 1) if i > 1)
     feats = "".join(f"<li>{E(f)}</li>" for f in p["feat"])
     howto = "English, Bahasa Melayu and 中文" if p.get("tri") else "English"
     good = [
@@ -148,12 +186,15 @@ def product_page(p):
             if p["slug"] == "payroll-template-malaysia" else "")
     body = f"""<div class="hero">
 <div class="crumb"><a href="../../">Home</a> › <a href="../../#shop">{E(p['cat'])}</a> › {E(p['n'])}</div>
+<div class="htop"><div>
 <h1>{E(p['h1'])}</h1>
 <p>{E(p['intro'])}</p>
 <div class="price">{E(pr)}</div>
 <div class="cta">{buttons}</div>
+</div><img src="{im}-1.webp" alt="{E(p['alt'][0])}" width="1024" height="1024" fetchpriority="high"></div>
 </div></div></header>
 <main class="wrap">
+<section><h2>See it inside</h2><div class="shots">{shots}</div></section>
 <section><h2>What's inside</h2><ul class="f">{feats}</ul>{calc}</section>
 <section><h2>Who it's for</h2><p>{E(p['for'])}</p></section>
 <section><h2>Good to know</h2><ul class="f">{goods}</ul></section>
@@ -174,13 +215,14 @@ def product_page(p):
         ORG,
         {"@type": "Product", "name": p["n"], "description": p["desc"], "url": SITE + path,
          "category": "Spreadsheet template", "brand": {"@type": "Brand", "name": "TemplateKaki MY"},
+         "image": [f"{SITE}img/{p['slug']}-og.jpg"] + [f"{SITE}img/{p['slug']}-{i}.webp" for i in (2, 3, 4)],
          "sku": "-".join(p["ids"]), "offers": offers},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE},
             {"@type": "ListItem", "position": 2, "name": p["n"], "item": SITE + path}]},
         {"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]}
-    return path, page(p["title"] + " | TemplateKaki MY", p["desc"], path, body, schema)
+    return path, page(p["title"] + " | TemplateKaki MY", p["desc"], path, body, schema, wa=wa, img=f"{SITE}img/{p['slug']}-og.jpg")
 
 
 def custom_page():
@@ -191,8 +233,9 @@ def custom_page():
     tiers = [("Basic", "RM49.90", "1 sheet: a record, tracker or printable form."),
              ("Standard", "RM99.90", "Up to 3 linked sheets with formulas, drop-downs and a summary."),
              ("Advanced", "RM199.90", "Up to 6 sheets: a mini-system with dashboard and reports.")]
+    wa = wa_url("Hi TemplateKaki MY! Saya nak tempah / I need a custom Excel template for: ")
     tiers_html = "".join(f"<div><h3>{a}</h3><b>{b}</b><p>{c}</p></div>" for a, b, c in tiers)
-    faq = [["How do I order?", "Tell us what you need by email or Instagram DM. Once we agree on the tier, you pay and we start building. You can also order through our Shopee listing."],
+    faq = [["How do I order?", "Tell us what you need on WhatsApp or by email. Once we agree on the tier, you pay and we start building. You can also order through our Shopee listing."],
            ["How long does it take?", "About 5 working days, with 2 rounds of revisions included."],
            ["Can the sheets be in Bahasa Melayu or Chinese?", "Yes, sheet text can be in English, Bahasa Melayu or 中文."],
            ["Do you build macros or Apps Script?", "Custom template orders cover Excel and Google Sheets formulas only, with no macros or Apps Script."]]
@@ -201,7 +244,7 @@ def custom_page():
 <div class="crumb"><a href="../">Home</a> › Custom templates</div>
 <h1>Custom Excel &amp; Google Sheets Templates for Malaysian Businesses</h1>
 <p>Still tracking things in messy spreadsheets or on paper? Tell us how your business works and we build a clean Excel or Google Sheets template around it, with formulas, drop-downs and checks that stop common mistakes.</p>
-<div class="cta"><a class="btn b1" href="mailto:templatekaki@gmail.com">Email us your needs</a><a class="btn b2" href="https://shopee.com.my/product/9679542/49722943052" rel="noopener">Order on Shopee</a></div>
+<div class="cta"><a class="btn w" href="{E(wa)}" target="_blank" rel="noopener">WhatsApp us your needs</a><a class="btn b2" href="mailto:templatekaki@gmail.com">Email us</a><a class="btn b2" href="https://shopee.com.my/product/9679542/49722943052" rel="noopener">Order on Shopee</a></div>
 </div></div></header>
 <main class="wrap">
 <section><h2>Prices</h2><div class="tiers">{tiers_html}</div><p>Delivery in about 5 working days. 2 rounds of revisions included. Sheet language in English, BM or 中文.</p></section>
@@ -218,7 +261,7 @@ def custom_page():
          "offers": [{"@type": "Offer", "name": a, "price": b[2:], "priceCurrency": "MYR"} for a, b, _ in tiers]},
         {"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]}
-    html_ = page(title, desc, path, body, schema)
+    html_ = page(title, desc, path, body, schema, wa=wa)
     # one level deep, so fix the ../../ links from the shared header
     return path, html_.replace("../../", "../")
 
@@ -356,7 +399,7 @@ for path, h in [us_hub()] + [us_product(p) for p in US]:
     written.append(path)
 
 # ---------- home page ----------
-home_desc = ("Malaysian Excel and Google Sheets templates: payroll with EPF, SOCSO and PCB, leave, invoices, "
+home_desc = ("Malaysian Excel and Google Sheets templates: payroll with EPF, SOCSO and EIS, leave, invoices, "
              "inventory, and systems for tuition centres, restaurants and salons. How To Use in EN, BM and 中文.")
 home_schema = {"@context": "https://schema.org", "@graph": [ORG,
     {"@type": "WebSite", "name": "TemplateKaki MY", "url": SITE, "publisher": {"@id": SITE + "#org"}, "inLanguage": "en-MY"},
@@ -386,10 +429,11 @@ for p in P:
     tags = ('<span class="hot">Best seller</span>' if p.get("hot") else "") + "".join(f"<span>{E(t)}</span>" for t in p["t"])
     links = shopee_links(p)
     buys = "".join(f'<a class="btn{" alt" if v else ""}" href="{E(u)}" target="_blank" rel="noopener">Buy on Shopee{" " + E(v) if v else ""}</a>' for v, u in links)
-    cards.append(f'<article class="card"><div class="cat">{E(p["cat"])}</div><h3><a href="templates/{p["slug"]}/">{E(p["n"])}</a></h3>'
+    cards.append(f'<article class="card"><a class="pic" href="templates/{p["slug"]}/" tabindex="-1" aria-hidden="true"><img src="img/{p["slug"]}-s.webp" alt="" width="480" height="480" loading="lazy"></a><div class="cat">{E(p["cat"])}</div><h3><a href="templates/{p["slug"]}/">{E(p["n"])}</a></h3>'
                  f'<div class="tags">{tags}</div><p>{E(p["d"])}</p><div class="price">{E(prices(p))}</div>'
                  f'<div class="buy">{buys}<a class="btn alt" href="templates/{p["slug"]}/">Details</a></div></article>')
 idx = replace_between(idx, "<!-- CARDS-START -->", "<!-- CARDS-END -->", "\n" + "\n".join(cards) + "\n")
+idx = replace_between(idx, "<!-- WA-START -->", "<!-- WA-END -->", wa_float(wa_url(WA_TEXT["en"])))
 put("", idx)
 
 # ---------- sitemap, robots, llms.txt ----------

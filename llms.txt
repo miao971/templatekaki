@@ -3,7 +3,7 @@
 > Malaysian shop selling Excel and Google Sheets templates for small businesses and personal use. Files work in Excel 2010+ and Google Sheets with no macros, open with sample data, and are sent by email after purchase (sold through Shopee Malaysia: https://shopee.com.my/templatekakimy). Custom templates from RM49.90.
 
 ## Templates
-- [Payroll & Payslip Manager](https://templatekaki.pages.dev/templates/payroll-template-malaysia/): EPF, SOCSO, EIS and PCB worked out for you. Monthly, daily-rated and part-time staff, OT, allowances and payslips. Pro adds EA Form and all payslips in one PDF. Price: Basic RM12.99 · Pro RM18.99.
+- [Payroll & Payslip Manager](https://templatekaki.pages.dev/templates/payroll-template-malaysia/): EPF, SOCSO, EIS and LINDUNG 24 Jam worked out for you. Monthly, daily-rated and part-time staff, OT, allowances and payslips. Pro adds EA Form and all payslips in one PDF. Price: Basic RM12.99 · Pro RM18.99.
 - [Staff Leave Tracker](https://templatekaki.pages.dev/templates/leave-tracker-excel-malaysia/): Leave applications with approval status and leave balances for every staff member. Price: RM9.99.
 - [HR Letter Pack](https://templatekaki.pages.dev/templates/hr-letter-templates-malaysia/): Offer letter, resignation letter, staff information form and more, every document in English, BM and 中文. Price: RM9.99.
 - [Invoice & Quotation Manager](https://templatekaki.pages.dev/templates/invoice-quotation-template-malaysia/): Make quotations, turn them into invoices and see who still owes you. Price: RM8.99.
@@ -22,6 +22,8 @@
 - [LHDN e-Filing Record Organizer](https://templatekaki.pages.dev/templates/lhdn-tax-relief-record-excel/): Keep your tax reliefs, receipts and income records for YA2026 in one place, ready for LHDN e-Filing. Price: RM15.90.
 - [Debt Payoff Planner](https://templatekaki.pages.dev/templates/debt-payoff-planner-excel/): See when each loan and card is paid off and how much interest you save. Price: RM3.99.
 - [Investment Portfolio Tracker](https://templatekaki.pages.dev/templates/investment-portfolio-tracker-excel/): All your assets across platforms in one view. Live prices in Google Sheets. Price: RM7.99.
+- [Festive Cookie & Hamper Pre-Order Manager](https://templatekaki.pages.dev/templates/festive-cookie-preorder-template-excel/): Take CNY and Raya pre-orders, see what to bake each day, what to buy and who still owes you. Price: RM17.90.
+- [Lorry & Fleet Manager Pro](https://templatekaki.pages.dev/templates/lorry-fleet-management-excel-template/): Trips, fuel, servicing, road tax and Puspakom dates for every lorry, with a Power BI-style dashboard. Price: RM15.90.
 
 ## Free tools
 - [OT & Salary Calculator Malaysia](https://templatekaki.pages.dev/ot-calculator-malaysia/): Free OT calculator for Malaysia. Work out overtime, rest day and public holiday pay, then EPF, SOCSO, EIS, PCB and take-home pay. No sign-up.
