@@ -29,6 +29,9 @@
 - [OT & Salary Calculator Malaysia](https://templatekaki.pages.dev/ot-calculator-malaysia/): Free OT calculator for Malaysia. Work out overtime, rest day and public holiday pay, then EPF, SOCSO, EIS, PCB and take-home pay. No sign-up.
 - [Kalkulator OT & Gaji Malaysia](https://templatekaki.pages.dev/ms/kalkulator-ot-gaji/): Kalkulator OT percuma. Kira kerja lebih masa, hari rehat dan cuti umum, kemudian KWSP, PERKESO, SIP, PCB dan gaji bersih. Tak perlu daftar.
 - [马来西亚 OT 和薪水计算器](https://templatekaki.pages.dev/zh/ot-calculator/): 免费马来西亚 OT 计算器。算出加班、休息日和公共假期工资，再扣 EPF、SOCSO、EIS、PCB，马上看到实领工资。不用注册。
+- [Tax Relief Checker Malaysia (YA2026)](https://templatekaki.pages.dev/tax-relief-calculator-malaysia/): Free LHDN tax relief checker for YA2026. Type what you have spent and see how much relief is left in each category before 31 December, plus a rough tax estimate.
+- [Kalkulator Pelepasan Cukai (YA2026)](https://templatekaki.pages.dev/ms/kalkulator-pelepasan-cukai/): Semak pelepasan cukai LHDN YA2026 secara percuma. Masukkan perbelanjaan anda dan lihat baki pelepasan setiap kategori sebelum 31 Disember, serta anggaran cukai.
+- [个人所得税减免计算器（YA2026）](https://templatekaki.pages.dev/zh/tax-relief-calculator/): 免费查 LHDN YA2026 个人所得税减免。输入今年已花的钱，马上看到每一项减免在 12 月 31 日前还剩多少额度，以及大概要缴多少税。
 
 ## US editions (sold on Etsy: https://www.etsy.com/shop/TemplateKakiMY)
 - [Inventory & Sales Tracker Pro](https://templatekaki.pages.dev/us/inventory-spreadsheet/): Inventory spreadsheet for small shops, makers and resellers. Live stock, reorder list, bin locations, shelf labels and profit by sales channel. Excel and Google Sheets. Buy: https://www.etsy.com/listing/4626606853/inventory-spreadsheet-excel-google

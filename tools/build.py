@@ -183,7 +183,9 @@ def product_page(p):
     rel = [r for r in P if r["cat"] == p["cat"] and r is not p][:3] or [r for r in P if r is not p][:3]
     rels = "".join(f'<a href="../{r["slug"]}/"><strong>{E(r["n"])}</strong><small>{E(r["d"])}</small></a>' for r in rel)
     calc = ('<p>Only need one person\'s pay? Try our free <a href="../../ot-calculator-malaysia/">OT and salary calculator</a>.</p>'
-            if p["slug"] == "payroll-template-malaysia" else "")
+            if p["slug"] == "payroll-template-malaysia" else
+            '<p>Want a quick check first? Try our free <a href="../../tax-relief-calculator-malaysia/">tax relief checker</a>.</p>'
+            if p["slug"] == "lhdn-tax-relief-record-excel" else "")
     body = f"""<div class="hero">
 <div class="crumb"><a href="../../">Home</a> › <a href="../../#shop">{E(p['cat'])}</a> › {E(p['n'])}</div>
 <div class="htop"><div>
@@ -281,6 +283,10 @@ import sys
 sys.path.insert(0, str(ROOT / "tools"))
 import calc_pages
 for path, h in calc_pages.build(page, SITE, ORG):
+    put(path, h)
+    written.append(path)
+import tax_pages
+for path, h in tax_pages.build(page, SITE, ORG):
     put(path, h)
     written.append(path)
 
@@ -453,7 +459,7 @@ llms = ["# TemplateKaki MY", "",
         "(sold through Shopee Malaysia: " + SHOP + "). Custom templates from RM49.90.", "", "## Templates"]
 for p in P:
     llms.append(f"- [{p['n']}]({SITE}templates/{p['slug']}/): {p['d']} Price: {prices(p)}.")
-llms += ["", "## Free tools"] + [f"- [{t['h1']}]({SITE}{calc_pages.PATHS[k]}): {t['desc']}" for k, t in calc_pages.T.items()]
+llms += ["", "## Free tools"] + [f"- [{t['h1']}]({SITE}{calc_pages.PATHS[k]}): {t['desc']}" for k, t in calc_pages.T.items()] + [f"- [{t['h1']}]({SITE}{tax_pages.PATHS[k]}): {t['desc']}" for k, t in tax_pages.T.items()]
 llms += ["", "## US editions (sold on Etsy: " + ETSY + ")"]
 for p in US:
     llms.append(f"- [{p['n']}]({SITE}us/{p['slug']}/): {p['desc']} Buy: {p['etsy']}")
