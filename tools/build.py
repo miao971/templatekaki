@@ -150,6 +150,12 @@ def page(title, desc, path, body, schema, lang="en", wa=None, img=None):
 """.replace('href="../../custom-excel-template/"', 'href="../../custom-excel-template/"')
 
 
+def brand(title):
+    """Add the shop name only when the whole title still fits in a search result."""
+    full = title + " | TemplateKaki MY"
+    return full if len(full) <= 65 else title
+
+
 def product_page(p):
     path = f"templates/{p['slug']}/"
     pr = prices(p)
@@ -224,12 +230,12 @@ def product_page(p):
             {"@type": "ListItem", "position": 2, "name": p["n"], "item": SITE + path}]},
         {"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]}
-    return path, page(p["title"] + " | TemplateKaki MY", p["desc"], path, body, schema, wa=wa, img=f"{SITE}img/{p['slug']}-og.jpg")
+    return path, page(brand(p["title"]), p["desc"], path, body, schema, wa=wa, img=f"{SITE}img/{p['slug']}-og.jpg")
 
 
 def custom_page():
     path = "custom-excel-template/"
-    title = "Custom Excel Template Malaysia – Made for Your Business | TemplateKaki MY"
+    title = "Custom Excel Template Malaysia – Made for Your Business"
     desc = ("Custom Excel and Google Sheets templates built to your workflow by a Malaysian template maker. "
             "From RM49.90, 2 revisions, about 5 working days, sheets in English, BM or Chinese.")
     tiers = [("Basic", "RM49.90", "1 sheet: a record, tracker or printable form."),
