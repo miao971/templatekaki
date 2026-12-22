@@ -111,6 +111,66 @@
   ]
  },
  {
+  "slug": "staff-roster-template-excel-malaysia",
+  "n": "Staff Roster & Shift Planner",
+  "ids": [
+   "SP-29"
+  ],
+  "shopee": "https://shopee.com.my/product/9679542/45073534983",
+  "cat": "HR & Payroll",
+  "t": [],
+  "tri": 1,
+  "d": "Monthly shift roster for up to 100 staff, with a weekly view to print or paste into WhatsApp, OT hours and a 45-hour week check.",
+  "k": "jadual kerja syif shift roster duty roster jadual staf jadual bertugas 排班表 班表 轮班 员工",
+  "title": "Staff Roster Template Excel Malaysia – Shift Planner 2027",
+  "desc": "Shift roster template for Excel and Google Sheets, made for Malaysia: 2027 state public holidays, OT hours, 45-hour week check and a WhatsApp-ready roster. RM12.90.",
+  "h1": "Staff Roster & Shift Planner for Malaysia (Excel + Google Sheets)",
+  "intro": "Still planning shifts on paper or in a WhatsApp chat? Pick a shift code for each day, then print the week or paste it into your staff group. The file shows who is over 45 hours, who has no rest day and which shift is short of people.",
+  "feat": [
+   "Roster sheets from January to December for up to 100 staff, with your own shift codes and times",
+   "Week Roster to print for the notice board, or copy as text into your WhatsApp group",
+   "Personal Roster: one month calendar for each staff member",
+   "Pattern Maker fills a month from a pattern such as 4 days on, 2 days off",
+   "Alerts for more than 45 hours a week, no rest day, more than 12 hours a day and too many days in a row",
+   "Planned OT, rest day and public holiday hours for each person, to help you prepare payroll",
+   "Coverage sheet turns red when a shift has fewer people than you need",
+   "2027 public holidays for your state, plus your own company off days",
+   "Labour cost estimate for monthly, daily and hourly staff",
+   "Power BI-style dashboard with month and team filters"
+  ],
+  "for": "Shops, minimarts, restaurants and cafes, security teams, warehouses, clinics and any Malaysian team that works in shifts.",
+  "bm": "Template jadual kerja syif untuk Excel dan Google Sheets, sesuai untuk kedai, F&B, sekuriti dan gudang. Sehingga 100 staf, cuti umum 2027 ikut negeri, jam OT, semakan 45 jam seminggu dan jadual mingguan yang boleh dicetak atau disalin ke group WhatsApp.",
+  "zh": "员工排班表 Excel 模板，适合店铺、餐饮、保安和仓库。最多 100 个员工，有 2027 年各州公共假期、OT 时数和每周 45 小时检查，每周班表可以打印，也可以复制到 WhatsApp 群。Excel 和 Google Sheets 都能用。",
+  "faq": [
+   [
+    "Can I use my own shift times?",
+    "Yes. Change the start time, end time and break for each shift code in Settings, and add your own codes. There is room for 20."
+   ],
+   [
+    "Does it work for 12-hour security shifts?",
+    "Yes. Mark the person as a shift worker and the 45-hour limit is checked as a 3-week average instead of week by week."
+   ],
+   [
+    "Does it calculate salary?",
+    "It gives a labour cost estimate from the roster, not a payslip. EPF, SOCSO, EIS and allowances are not included. For payslips, see our Payroll & Payslip Manager."
+   ],
+   [
+    "Does it record clock-in and clock-out?",
+    "No. The hours come from the planned roster, so check actual attendance before you pay."
+   ],
+   [
+    "Can I use it after 2027?",
+    "Yes. Save a copy, change the roster year, clear the month sheets and type in the new year's public holidays. The built-in holiday list is for 2027."
+   ]
+  ],
+  "alt": [
+   "Staff roster dashboard with planned hours and alerts",
+   "Weekly shift roster with text for WhatsApp",
+   "Personal roster calendar for one staff member",
+   "Staff hours, OT and shift coverage checks"
+  ]
+ },
+ {
   "slug": "hr-letter-templates-malaysia",
   "n": "HR Letter Pack",
   "ids": [
@@ -154,6 +214,74 @@
    "The same letter in English, BM and Chinese",
    "Warning, show cause and termination letters",
    "Job application and employee information forms"
+  ]
+ },
+ {
+  "slug": "sales-commission-calculator-excel",
+  "n": "Sales Commission Calculator",
+  "ids": [
+   "SP-12B",
+   "SP-12P"
+  ],
+  "shopee": [
+   [
+    "Basic",
+    "https://shopee.com.my/product/9679542/51823437117"
+   ],
+   [
+    "Pro",
+    "https://shopee.com.my/product/9679542/51823437117"
+   ]
+  ],
+  "cat": "HR & Payroll",
+  "t": [
+   "Basic",
+   "Pro"
+  ],
+  "tri": 1,
+  "d": "Work out monthly commission for the whole sales team, with returns deducted. Pro adds tiered rates, target bonus, team override and a claim form.",
+  "k": "komisen jualan kira komisen sales commission tier bonus override salesman 佣金 提成 销售",
+  "title": "Sales Commission Calculator Excel Template Malaysia",
+  "desc": "Work out sales commission in Excel or Google Sheets: flat rate, by category or per unit. Pro adds tiers, target bonus, team override and staff statements. From RM12.90.",
+  "h1": "Sales Commission Calculator Template (Excel + Google Sheets)",
+  "intro": "Tired of working out commission by hand every month end? Enter each sale once. The template applies your own rates, takes off returns and shows how much every salesperson has earned.",
+  "feat": [
+   "Flat % on all sales, a different rate for each product category, or a fixed amount per unit",
+   "Minimum target to qualify, set for each commission scheme",
+   "Returns and cancelled sales are taken off the month's commission",
+   "Dashboard with net sales, target and commission for each person",
+   "Payroll Export list to copy into your payroll file",
+   "Rates and targets can change from a set date, so past months stay the same",
+   "Pro adds up to 5 tiers, target bonus, team leader override and a monthly maximum",
+   "Pro adds a printable commission statement for each staff member",
+   "Pro adds split payment: part upfront, the rest after the customer pays, with a claim form"
+  ],
+  "for": "Showrooms, retail shops, distributors, agencies and any business that pays its sales staff commission every month.",
+  "bm": "Template Excel untuk kira komisen jualan setiap bulan: kadar tetap, ikut kategori produk atau jumlah tetap seunit, dan pulangan ditolak secara automatik. Versi Pro ada kadar berperingkat, bonus sasaran, override ketua pasukan, penyata komisen dan borang tuntutan.",
+  "zh": "销售佣金计算 Excel 模板：可以按固定 %、产品类别或每件固定金额来算，退货会自动扣除。Pro 版有分级佣金、达标 bonus、团队 override、佣金明细表和 claim form。Excel 和 Google Sheets 都能用。",
+  "faq": [
+   [
+    "What is the difference between Basic and Pro?",
+    "Basic covers flat %, by category and per unit commission, returns, the dashboard and Payroll Export. Pro adds tiered rates, target bonus, team override, a monthly maximum, staff statements, split payment and the claim form. Both are on the same Shopee listing, so choose Basic or Pro before you check out."
+   ],
+   [
+    "How does tiered commission work in Pro?",
+    "There are two ways. With 1% up to RM30,000, 2% up to RM60,000 and 3% above that, sales of RM70,000 earn RM1,200 when each portion has its own rate, or RM2,100 when the highest rate reached applies to everything."
+   ],
+   [
+    "What happens if I change the commission rate?",
+    "Add a new row with the new rate and its start date. Earlier months keep the old rate."
+   ],
+   [
+    "How many staff can it hold?",
+    "Up to 100 staff, 30 commission schemes, 30 product categories and 3,000 sales rows."
+   ]
+  ],
+  "alt": [
+   "Sales commission dashboard with targets (Pro)",
+   "Commission worked out for every staff member",
+   "Commission statement and claim form (Pro)",
+   "Four ways to work out sales commission"
   ]
  },
  {
@@ -827,6 +955,65 @@
    "Compare payoff methods and dates",
    "Flat rate converted to the real rate",
    "Progress page that fills up as you pay"
+  ]
+ },
+ {
+  "slug": "savings-challenge-tracker-excel",
+  "n": "Savings Challenge & Goals Tracker",
+  "ids": [
+   "SP-27"
+  ],
+  "shopee": "https://shopee.com.my/product/9679542/53823436710",
+  "cat": "Personal",
+  "t": [],
+  "tri": 1,
+  "rel": [
+   "monthly-budget-planner-excel-malaysia",
+   "debt-payoff-planner-excel",
+   "cny-ang-pao-planner-excel"
+  ],
+  "d": "10 savings challenges, from 52 Week to 100 Envelope, plus goals for road tax, Raya or a house downpayment.",
+  "k": "cabaran simpanan simpan duit tabung 52 week 100 envelope saving challenge goals 存钱 储蓄 挑战",
+  "title": "Savings Challenge Tracker Excel Malaysia – 52 Week & More",
+  "desc": "Savings challenge template in RM for Excel and Google Sheets: 52 Week, 100 Envelope, 5K and 10K, Payday 12, savings goals and A4 printables. RM9.90.",
+  "h1": "Savings Challenge & Goals Tracker (Excel + Google Sheets)",
+  "intro": "Want to save more this year but not sure how much your pay allows? Type what you can put aside each month, see which challenge fits, then watch the board turn green as you save.",
+  "feat": [
+   "10 challenges: 52 Week, 52 Week Reverse, Payday 12, Fortnightly 26, 100 Envelope, 5K, 10K, No-Spend Days, Fixed Amount and your own",
+   "Pick a Challenge shows the total you would save and the heaviest month before you start",
+   "Challenge Board turns green for each step saved and amber when one is missed",
+   "Savings goals with how much to put aside each payday and whether you are on track",
+   "Spending funds for bills you know are coming, such as road tax, Raya, CNY or school fees",
+   "100-square progress page and a No-Spend Year calendar",
+   "Challenge sheets to print on A4 and colour in",
+   "Power BI-style dashboard with month, goal and type filters"
+  ],
+  "for": "Anyone on a monthly salary, couples and families in Malaysia who want to build an emergency fund, a downpayment or money for festive seasons.",
+  "bm": "Template simpanan untuk Excel dan Google Sheets dengan 10 cabaran, termasuk 52 Week, 100 Envelope, 5K dan 10K. Tengok cabaran mana sesuai dengan gaji anda, asingkan duit untuk road tax atau Raya, dan cetak helaian A4 untuk diwarnakan.",
+  "zh": "存钱挑战 Excel 模板，有 10 种挑战，包括 52 Week、100 Envelope、5K 和 10K。先看哪一种适合你的薪水，再预留 road tax、新年或 Raya 的钱，还可以打印 A4 表来涂色。Excel 和 Google Sheets 都能用。",
+  "faq": [
+   [
+    "How much does the 52 Week Challenge save?",
+    "Starting at RM1 and adding RM1 every week, you save RM1,378 in a year. With a base of RM5 it is RM6,890, and with RM10 it is RM13,780."
+   ],
+   [
+    "I am paid once a month. Which challenge suits me?",
+    "Payday 12 has one step per month. With a base of RM50 you save RM50 in month 1 and RM600 in month 12, RM3,900 in total."
+   ],
+   [
+    "Can I run more than one challenge?",
+    "Yes, up to 4 challenges at the same time, alongside up to 50 savings goals."
+   ],
+   [
+    "Does it hold or move my money?",
+    "No. It only keeps track. Your money stays in your own bank account or tabung."
+   ]
+  ],
+  "alt": [
+   "Savings dashboard with goals and alerts",
+   "Pick a savings challenge that fits your pay",
+   "Challenge board and 100-square progress",
+   "Printable 5K savings challenge sheet"
   ]
  },
  {

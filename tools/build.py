@@ -188,7 +188,7 @@ def product_page(p):
                       ["Can you make a version for my business?",
                        "Yes. We build custom Excel and Google Sheets templates from RM49.90. See the custom templates page."]]
     faqs = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in faq)
-    rel = [r for r in P if r["cat"] == p["cat"] and r is not p][:3] or [r for r in P if r is not p][:3]
+    rel = [r for s in p.get("rel", []) for r in P if r["slug"] == s] or [r for r in P if r["cat"] == p["cat"] and r is not p][:3] or [r for r in P if r is not p][:3]
     rels = "".join(f'<a href="../{r["slug"]}/"><strong>{E(r["n"])}</strong><small>{E(r["d"])}</small></a>' for r in rel)
     calc = ('<p>Only need one person\'s pay? Try our free <a href="../../ot-calculator-malaysia/">OT and salary calculator</a>.</p>'
             if p["slug"] == "payroll-template-malaysia" else
