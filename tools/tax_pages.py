@@ -10,6 +10,10 @@ LIM = [2500, 1000, 1000, 10000, 8000, 3000, 4000, 3000, 8000, 7000, 3000, 2500]
 PROD = "templates/lhdn-tax-relief-record-excel/"
 CSS = calc_pages.CSS + "#result td small{display:block;color:var(--mute);font-size:13px}\n"
 
+# link from this tool to the OT calculator
+OT = {"en": ("Checking your payslip too?", "Free OT and salary calculator"),
+      "ms": ("Nak semak gaji sekali?", "Kalkulator OT dan gaji percuma"),
+      "zh": ("顺便检查工资？", "免费 OT 和工资计算器")}
 T = {}
 T["en"] = dict(
  title="Tax Relief Calculator Malaysia YA2026 – How Much Relief Is Left?",
@@ -156,6 +160,7 @@ def build(page, site, org):
 </div>
 </div>
 <div class="up"><div><h2>{E(t['up_h'])}</h2><p>{E(t['up_p'])}</p></div><a class="btn b1" href="{root}{PROD}">{E(t['up_b'])}</a></div>
+<p>{E(OT[k][0])} <a href="{root}{calc_pages.PATHS[k]}">{E(OT[k][1])}</a></p>
 <section><div class="prose"><h2>{E(t['q'])}</h2>{"".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in t['faq'])}</div></section>
 <p class="mini prose">{E(t['note'])}</p>
 </main>

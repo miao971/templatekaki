@@ -16,6 +16,7 @@
 - [Restaurant Manager Pro](https://templatekaki.pages.dev/templates/restaurant-management-excel-template/): Daily sales, menu costing, supplier orders, staff roster and cleaning tasks for F&B. Price: RM49.90.
 - [Beauty Salon & Spa Manager Pro](https://templatekaki.pages.dev/templates/beauty-salon-spa-excel-template/): Bookings, customers, packages, staff commission plus WhatsApp promo and birthday reminders. Price: RM45.90.
 - [Insurance Agent Toolkit Pro](https://templatekaki.pages.dev/templates/insurance-agent-excel-template/): Clients, policies, renewals and follow-ups, plus a needs analysis client report in English, BM and 中文. Price: RM29.99.
+- [CNY Budget & Ang Pao Planner](https://templatekaki.pages.dev/templates/cny-ang-pao-planner-excel/): Who gets ang pao and how much, how many new notes to change at the bank, and what CNY 2027 costs you. Price: RM9.90.
 - [2027 Planner (Malaysia)](https://templatekaki.pages.dev/templates/2027-planner-malaysia/): 2027 public holidays by state, school holidays, long-weekend leave ideas, week view, habits and goals. Price: RM9.90.
 - [Wedding Planner](https://templatekaki.pages.dev/templates/wedding-planner-excel-malaysia/): Budget, guest list, checklist, vendor compare, song list and photo list for your big day. Price: RM12.90.
 - [Monthly Budget Planner](https://templatekaki.pages.dev/templates/monthly-budget-planner-excel-malaysia/): Income, spending and savings by month. Price: RM4.99.
@@ -24,6 +25,7 @@
 - [Investment Portfolio Tracker](https://templatekaki.pages.dev/templates/investment-portfolio-tracker-excel/): All your assets across platforms in one view. Live prices in Google Sheets. Price: RM7.99.
 - [Festive Cookie & Hamper Pre-Order Manager](https://templatekaki.pages.dev/templates/festive-cookie-preorder-template-excel/): Take CNY and Raya pre-orders, see what to bake each day, what to buy and who still owes you. Price: RM17.90.
 - [Lorry & Fleet Manager Pro](https://templatekaki.pages.dev/templates/lorry-fleet-management-excel-template/): Trips, fuel, servicing, road tax and Puspakom dates for every lorry, with a Power BI-style dashboard. Price: RM15.90.
+- [Contractor & Renovation Project Manager Pro](https://templatekaki.pages.dev/templates/contractor-renovation-excel-template/): Quotation, progress claims, VO, retention, costs and profit for every renovation job, with a Power BI-style dashboard. Price: RM39.90.
 
 ## Free tools
 - [OT & Salary Calculator Malaysia](https://templatekaki.pages.dev/ot-calculator-malaysia/): Free OT calculator for Malaysia. Work out overtime, rest day and public holiday pay, then EPF, SOCSO, EIS, PCB and take-home pay. No sign-up.
@@ -35,6 +37,7 @@
 
 ## US editions (sold on Etsy: https://www.etsy.com/shop/TemplateKakiMY)
 - [Inventory & Sales Tracker Pro](https://templatekaki.pages.dev/us/inventory-spreadsheet/): Inventory spreadsheet for small shops, makers and resellers. Live stock, reorder list, bin locations, shelf labels and profit by sales channel. Excel and Google Sheets. Buy: https://www.etsy.com/listing/4626606853/inventory-spreadsheet-excel-google
+- [Sales & Inventory Tracker for Etsy Sellers](https://templatekaki.pages.dev/us/etsy-seller-sales-tracker/): Spreadsheet for Etsy sellers who also sell on Shopify, at craft fairs or wholesale. Fees, cost of goods, profit per order, stock and monthly P&L. Excel and Sheets. Buy: https://www.etsy.com/listing/4644621218/sales-tracker-spreadsheet-for-etsy
 - [Wholesale Order Tracker & Line Sheet](https://templatekaki.pages.dev/us/wholesale-line-sheet-template/): Wholesale line sheet template with order tracker, invoices, packing slips, Net 30 payments and reorder follow-ups. For makers selling to shops. Excel and Google Sheets. Buy: https://www.etsy.com/listing/4627307907/wholesale-order-tracker-spreadsheet-line
 - [Quarterly Tax & Schedule C Tracker](https://templatekaki.pages.dev/us/schedule-c-spreadsheet/): Schedule C spreadsheet for self-employed sellers and freelancers. Income, expenses, mileage and estimated quarterly taxes with 2026 and 2027 IRS figures. Buy: https://www.etsy.com/listing/4631065394/quarterly-tax-tracker-spreadsheet
 - [Product Pricing Calculator](https://templatekaki.pages.dev/us/handmade-pricing-calculator/): Work out what to charge for handmade products. Material cost, labor, Etsy fees, wholesale and retail prices and hourly pay. Excel and Google Sheets. Buy: https://www.etsy.com/listing/4631108739/pricing-calculator-spreadsheet-handmade

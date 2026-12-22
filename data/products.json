@@ -580,6 +580,57 @@
   ]
  },
  {
+  "slug": "cny-ang-pao-planner-excel",
+  "n": "CNY Budget & Ang Pao Planner",
+  "ids": [
+   "SP-25"
+  ],
+  "shopee": "https://shopee.com.my/product/9679542/54973401023",
+  "cat": "Personal",
+  "t": [],
+  "tri": 1,
+  "d": "Who gets ang pao and how much, how many new notes to change at the bank, and what CNY 2027 costs you.",
+  "k": "cny chinese new year tahun baru cina ang pao angpow budget 2027 红包 新年 预算 年货 新钞",
+  "title": "Ang Pao List & CNY 2027 Budget Planner (Excel) Malaysia",
+  "desc": "Ang pao list and CNY 2027 budget template for Malaysian families. Packets for each visit, new notes to change at the bank, shopping list and open house. RM9.90.",
+  "h1": "CNY 2027 Budget & Ang Pao Planner (Excel + Google Sheets)",
+  "intro": "Chinese New Year 2027 falls on Saturday, 6 February. List who gets an ang pao and how much, and the file tells you which packets to bring to each visit, how many new notes to change at the bank, and whether you are still inside your budget.",
+  "feat": [
+   "Ang Pao List with a default rate for each group (parents, nephews and nieces, friends' kids) and last year's amount beside it",
+   "Packing List: pick a visit, see every packet and the notes you need, then print it and tick as you pack",
+   "Cash Notes: how many RM100, RM50, RM20, RM10, RM5 and RM1 notes to change",
+   "Ang Pao Received: how much each child got, and who gave your family more than you plan to give",
+   "Budget against spending for reunion dinner, cookies, clothes, travel and more",
+   "Shopping List that counts in your budget once you tick Bought",
+   "Prep Checklist of 32 tasks, with due dates counted back from CNY",
+   "Visit Plan from CNY Eve to Chap Goh Mei, and an open house guest list with RSVP",
+   "A warning when an ang pao amount has a 4 in it"
+  ],
+  "for": "Malaysian families, newly married couples giving ang pao for the first time, and anyone hosting an open house.",
+  "bm": "Template Excel untuk Tahun Baru Cina 2027: senarai ang pao, bajet, senarai beli-belah, rumah terbuka dan jumlah not baru yang perlu ditukar di bank. Boleh guna di Excel dan Google Sheets.",
+  "zh": "2027 新年预算与红包 Excel 模板：红包名单、每次拜年要带多少包、要去银行换多少新钞、年货清单、新年开销和开放门户宾客名单。Excel 和 Google Sheets 都能用。",
+  "faq": [
+   [
+    "How much ang pao should I give in Malaysia?",
+    "It depends on your family and budget. As a rough reference, the rate guide in the template shows RM50 to RM200 for your own children, RM10 to RM50 for nieces and nephews, and RM8 to RM20 for friends' or neighbours' kids. You can change every rate."
+   ],
+   [
+    "How do I know how many new notes to change?",
+    "Fill in your ang pao list. The Cash Notes sheet splits every packet into notes, takes off the notes you already have and shows how many of each to get."
+   ],
+   [
+    "Can I use it again next year?",
+    "Yes. Change the CNY date and copy this year's totals into the Last Year column."
+   ]
+  ],
+  "alt": [
+   "CNY budget and ang pao dashboard",
+   "Ang pao list with amounts given and received",
+   "Ang pao packing list for each visit",
+   "New notes to change at the bank, and ang pao rate guide"
+  ]
+ },
+ {
   "slug": "2027-planner-malaysia",
   "n": "2027 Planner (Malaysia)",
   "ids": [
@@ -917,6 +968,61 @@
    "Dashboard with filters for month and lorry",
    "Road tax, insurance and Puspakom due dates",
    "Service schedule and driver score"
+  ]
+ },
+ {
+  "slug": "contractor-renovation-excel-template",
+  "n": "Contractor & Renovation Project Manager Pro",
+  "ids": [
+   "SP-28"
+  ],
+  "shopee": "https://shopee.com.my/product/9679542/54973430171",
+  "cat": "Industry systems",
+  "t": [],
+  "tri": 1,
+  "d": "Quotation, progress claims, VO, retention, costs and profit for every renovation job, with a Power BI-style dashboard.",
+  "k": "kontraktor ubahsuai renovation contractor sebut harga quotation progress claim vo retention 装修 承包商 工程 报价",
+  "title": "Contractor Excel Template Malaysia – Quotation & Progress Claim",
+  "desc": "Renovation contractor template for Excel: quotation, progress claim, VO, retention, labour and subcon costs, and profit for each project. English, BM and 中文 guide.",
+  "h1": "Contractor & Renovation Project Template for Malaysia (Excel + Google Sheets)",
+  "intro": "Running a few renovation jobs at once and not sure which one really makes money? Keep every project in one file, from the quotation to the last retention payment, and see the contract, cost to date, money owed and expected profit for each job.",
+  "feat": [
+   "Power BI-style dashboard with filters for month, project and status, plus alerts for overdue claims and over-budget jobs",
+   "Quotation with hidden cost and markup: the customer sees only the price, and your cost becomes the job budget",
+   "Progress claims with retention, approved VOs and previous claims taken off for you",
+   "Variation Orders (VO) for extra work and omissions",
+   "Material costs, daily-wage labour with OT, and subcon works for each project",
+   "Profit by project and by job type, after overheads",
+   "Money Owed list with a ready reminder message in English, BM and 中文, and a 6-month cash flow",
+   "Schedule with Gantt chart, defects (DLP) list and a rate library for your prices",
+   "Printable quotation, progress claim, VO, official receipt, subcon voucher and customer progress report"
+  ],
+  "for": "Renovation contractors, interior fit-out teams, kitchen cabinet makers and small builders who run several jobs at the same time.",
+  "bm": "Template Excel untuk kontraktor dan kerja ubah suai: sebut harga, progress claim, VO, wang tahanan (retention), kos bahan, upah harian, subkontraktor dan untung setiap projek dalam satu fail. Boleh guna di Excel dan Google Sheets.",
+  "zh": "装修承包商 Excel 模板：报价单、进度请款（progress claim）、VO、retention、材料、日薪工人和 subcon 成本，还有每个工程的利润，一个 Dashboard 看完。Excel 和 Google Sheets 都能用。",
+  "faq": [
+   [
+    "Will my customer see my cost and markup?",
+    "No. The printed quotation shows only the selling price. The customer progress report leaves out cost and profit too."
+   ],
+   [
+    "How is a progress claim worked out?",
+    "Take the work done to date, take off the retention, then take off what you claimed before. The template does this and adds approved VOs to the contract sum."
+   ],
+   [
+    "How many projects can it hold?",
+    "Up to 200 projects, 2,000 quotation lines, 500 claims, 2,000 cost entries and 3,000 labour rows."
+   ],
+   [
+    "Does it submit e-Invoices?",
+    "No. It does not replace LHDN MyInvois or your accounting system."
+   ]
+  ],
+  "alt": [
+   "Renovation project dashboard with profit and alerts",
+   "Printable renovation quotation with hidden markup",
+   "Progress claim with retention and VO",
+   "Profit and money owed for each project"
   ]
  }
 ]

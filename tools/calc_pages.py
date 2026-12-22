@@ -27,9 +27,13 @@ form h2,#result h2{font-size:20px;margin:0 0 12px}fieldset{border:0;padding:0;ma
 .up{background:var(--teal);color:#fff;border-radius:14px;padding:22px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:6px 0 24px}.up p{margin:6px 0 0;color:#cfe8e3;max-width:44em}.up h2{margin:0;font-size:22px}
 .bar{display:none}.tw{overflow-x:auto}.tw table{width:100%;border-collapse:collapse}.tw th,.tw td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
 @media(max-width:820px){.cg{grid-template-columns:minmax(0,1fr)}#result{position:static}.f.wide{grid-template-columns:minmax(0,1fr)}
-.bar{display:flex;justify-content:space-between;gap:12px;position:fixed;inset:auto 0 0;z-index:2;background:var(--teal);color:#fff;padding:10px 20px calc(10px + env(safe-area-inset-bottom));font-size:14px}.bar b{display:block;font-size:18px;font-variant-numeric:tabular-nums}.bar span:last-child{text-align:right}footer{padding-bottom:96px}}
+.bar{display:flex;justify-content:space-between;gap:12px;position:fixed;inset:auto 0 0;z-index:2;background:var(--teal);color:#fff;padding:10px 20px calc(10px + env(safe-area-inset-bottom));font-size:14px}.bar b{display:block;font-size:18px;font-variant-numeric:tabular-nums}.bar span:last-child{text-align:right}footer{padding-bottom:150px}.wa{bottom:calc(76px + env(safe-area-inset-bottom))}}
 """
 
+# link from this tool to the tax relief checker
+TAX = {"en": ("Filing tax for 2026? See how much relief you can still claim before 31 December:", "free tax relief checker", "tax-relief-calculator-malaysia/"),
+       "ms": ("Nak tuntut pelepasan cukai 2026? Semak baki sebelum 31 Disember:", "semak pelepasan cukai percuma", "ms/kalkulator-pelepasan-cukai/"),
+       "zh": ("要报 2026 年的税？看看 12 月 31 日之前还能用多少减免：", "免费报税减免计算器", "zh/tax-relief-calculator/")}
 T = {}
 T["en"] = dict(
  title="OT Calculator Malaysia 2026 – Overtime, EPF, SOCSO, PCB & Net Pay",
@@ -182,6 +186,7 @@ def build(page, site, org, ld_css=CSS):
 </div>
 </div>
 <div class="up"><div><h2>{E(t['up_h'])}</h2><p>{E(t['up_p'])}</p></div><a class="btn b1" href="{root}templates/payroll-template-malaysia/">{E(t['up_b'])}</a></div>
+<p>{E(TAX[k][0])} <a href="{root}{TAX[k][2]}">{E(TAX[k][1])}</a></p>
 <section><div class="prose"><h2>{E(t['how'])}</h2>{"".join(f"<p>{E(x)}</p>" for x in t['how_p'])}
 <div class="tw"><table><thead><tr>{"".join(f"<th>{E(x)}</th>" for x in t['th'])}</tr></thead><tbody>{"".join("<tr>" + "".join(f"<td>{E(c)}</td>" for c in r) + "</tr>" for r in t['rows'])}</tbody></table></div></div></section>
 <section><div class="prose"><h2>{E(t['q'])}</h2>{"".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in t['faq'])}</div></section>

@@ -36,6 +36,43 @@
   ]
  },
  {
+  "slug": "etsy-seller-sales-tracker",
+  "n": "Sales & Inventory Tracker for Etsy Sellers",
+  "cat": "Small business",
+  "etsy": "https://www.etsy.com/listing/4644621218/sales-tracker-spreadsheet-for-etsy",
+  "img": "https://i.etsystatic.com/69259797/r/il/85c8d5/9119406787/il_794xN.9119406787_c2vv.jpg",
+  "title": "Etsy Seller Spreadsheet: Sales, Fees & Inventory Tracker",
+  "desc": "Spreadsheet for Etsy sellers who also sell on Shopify, at craft fairs or wholesale. Fees, cost of goods, profit per order, stock and monthly P&L. Excel and Sheets.",
+  "h1": "Etsy Seller Spreadsheet for Sales, Fees and Inventory",
+  "intro": "Sell on Etsy, on Shopify, at craft fairs and wholesale? Keep every order in one file and see what is left after fees and materials, for each order and each channel.",
+  "feat": [
+   "Fees, cost of goods and profit on every order line",
+   "Etsy, Shopify, craft fair and wholesale channels set up, with room for up to 10",
+   "Etsy CSV import, so you do not retype orders",
+   "Stock tracking with a reorder list",
+   "Craft fair packing list and profit for each fair",
+   "Returns, expenses and a monthly P&L",
+   "Dashboard with 12 KPI cards, filtered by month, period and channel",
+   "Room for 3,000 order lines, 500 SKUs and 1,000 expenses"
+  ],
+  "for": "Etsy sellers and makers who sell in more than one place and want one set of numbers.",
+  "hq": "How do I work out profit on an Etsy order?",
+  "hp": [
+   "Start with what the buyer paid, including shipping. Take off the Etsy fees, the cost of materials and packaging, and the postage you paid. What is left is the profit on that order.",
+   "For example, a $30 order with $3.50 in fees, $9 in materials and $5 in postage leaves $30 − $3.50 − $9 − $5 = $12.50."
+  ],
+  "faq": [
+   [
+    "Are the fee rates fixed?",
+    "No. US rates for Etsy, Shopify Basic and a Square card reader are filled in, and you can edit them when they change. Fees in the file are estimates."
+   ],
+   [
+    "Is it tax advice?",
+    "No. It is for planning and record keeping only."
+   ]
+  ]
+ },
+ {
   "slug": "wholesale-line-sheet-template",
   "n": "Wholesale Order Tracker & Line Sheet",
   "cat": "Small business",
