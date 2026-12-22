@@ -28,7 +28,7 @@ def put(path, text):
     f.write_text(text, encoding="utf-8")
 
 P = json.loads((ROOT / "data/products.json").read_text(encoding="utf-8"))
-CATS = ["HR & Payroll", "Business", "Industry systems", "Personal"]  # shop order on the home page
+CATS = ["Personal", "HR & Payroll", "Business", "Industry systems"]  # shop order on the home page
 P.sort(key=lambda p: CATS.index(p["cat"]) if p["cat"] in CATS else len(CATS))
 idx = (ROOT / "index.html").read_text(encoding="utf-8")
 PRICE = json.loads(re.search(r"const PRICE=(\{.*?\});", idx).group(1))
