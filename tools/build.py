@@ -28,6 +28,8 @@ def put(path, text):
     f.write_text(text, encoding="utf-8")
 
 P = json.loads((ROOT / "data/products.json").read_text(encoding="utf-8"))
+CATS = ["HR & Payroll", "Business", "Industry systems", "Personal"]  # shop order on the home page
+P.sort(key=lambda p: CATS.index(p["cat"]) if p["cat"] in CATS else len(CATS))
 idx = (ROOT / "index.html").read_text(encoding="utf-8")
 PRICE = json.loads(re.search(r"const PRICE=(\{.*?\});", idx).group(1))
 
@@ -141,7 +143,7 @@ def page(title, desc, path, body, schema, lang="en", wa=None, img=None):
 </head>
 <body>
 <header><div class="wrap">
-<nav><a class="logo" href="../../"><i>TK</i>TemplateKaki MY</a><div class="links"><a href="../../#shop">All templates</a><a href="../../custom-excel-template/">Custom</a><a href="../../#policies">Contact</a></div></nav>
+<nav><a class="logo" href="../../"><i>TK</i>TemplateKaki MY</a><div class="links"><a href="../../#shop">All templates</a><a href="../../#tools">Free tools</a><a href="../../custom-excel-template/">Custom</a><a href="../../#contact">Contact</a></div></nav>
 {body}
 <footer><div class="wrap">TemplateKaki MY · Excel &amp; Google Sheets templates made in Malaysia · <a href="mailto:templatekaki@gmail.com">templatekaki@gmail.com</a> · <a href="{E(wa)}" target="_blank" rel="noopener">WhatsApp 018-972 6892</a> · <a href="{SHOP}" rel="noopener">Shopee shop</a></div></footer>
 {wa_float(wa, lang)}
@@ -243,6 +245,9 @@ def custom_page():
              ("Advanced", "RM199.90", "Up to 6 sheets: a mini-system with dashboard and reports.")]
     wa = wa_url("Hi TemplateKaki MY! Saya nak tempah / I need a custom Excel template for: ")
     tiers_html = "".join(f"<div><h3>{a}</h3><b>{b}</b><p>{c}</p></div>" for a, b, c in tiers)
+    # HitPay payment links per tier (same links as customPay in index.html)
+    pay = {"Basic": "https://hitpay.link/thuqos", "Standard": "https://hitpay.link/htrcil", "Advanced": "https://hitpay.link/uddobh"}
+    pay_html = "".join(f'<div><h3>{a}</h3><b>{b}</b><a class="btn b1" href="{pay[a]}" target="_blank" rel="noopener">Pay {b}</a></div>' for a, b, c in tiers)
     faq = [["How do I order?", "Tell us what you need on WhatsApp or by email. Once we agree on the tier, you pay and we start building. You can also order through our Shopee listing."],
            ["How long does it take?", "About 5 working days, with 2 rounds of revisions included."],
            ["Can the sheets be in Bahasa Melayu or Chinese?", "Yes, sheet text can be in English, Bahasa Melayu or 中文."],
@@ -252,10 +257,13 @@ def custom_page():
 <div class="crumb"><a href="../">Home</a> › Custom templates</div>
 <h1>Custom Excel &amp; Google Sheets Templates for Malaysian Businesses</h1>
 <p>Still tracking things in messy spreadsheets or on paper? Tell us how your business works and we build a clean Excel or Google Sheets template around it, with formulas, drop-downs and checks that stop common mistakes.</p>
-<div class="cta"><a class="btn w" href="{E(wa)}" target="_blank" rel="noopener">WhatsApp us your needs</a><a class="btn b2" href="mailto:templatekaki@gmail.com">Email us</a><a class="btn b2" href="https://shopee.com.my/product/9679542/49722943052" rel="noopener">Order on Shopee</a></div>
+<div class="cta"><a class="btn w" href="{E(wa)}" target="_blank" rel="noopener">WhatsApp us your needs</a><a class="btn b2" href="mailto:templatekaki@gmail.com">Email us</a></div>
 </div></div></header>
 <main class="wrap">
+<style>ol.st{{margin:0;padding-left:22px;display:grid;gap:6px}}.tiers .b1{{width:100%;margin-top:12px}}.note{{color:var(--mute);font-size:15px}}</style>
 <section><h2>Prices</h2><div class="tiers">{tiers_html}</div><p>Delivery in about 5 working days. 2 rounds of revisions included. Sheet language in English, BM or 中文.</p></section>
+<section><h2>How to order</h2><ol class="st"><li>Tell us what you need on <a href="{E(wa)}" target="_blank" rel="noopener">WhatsApp</a> or by <a href="mailto:templatekaki@gmail.com">email</a>.</li><li>We reply with the tier that fits and what you will get.</li><li>Once we agree, pay for that tier below and we start building.</li></ol></section>
+<section id="pay"><h2>Already agreed on your tier? Pay here</h2><div class="tiers">{pay_html}</div><p class="note">Touch 'n Go eWallet, DuitNow QR, FPX or card. Prefer Shopee? <a href="https://shopee.com.my/product/9679542/49722943052" rel="noopener">Order the custom listing on Shopee</a>.</p></section>
 <section><h2>Good for</h2><ul class="f"><li>Stock, order and delivery records</li><li>Staff, attendance and commission sheets</li><li>Quotation, invoice and claim forms</li><li>Dashboards and monthly reports</li><li>Turning a messy existing file into a clean, checked one</li></ul></section>
 <section class="lang"><h2>Bahasa Melayu &amp; 中文</h2>
 <p lang="ms"><b>Bahasa Melayu</b>Kami buat template Excel dan Google Sheets khas mengikut cara perniagaan anda: dari RM49.90, siap dalam kira-kira 5 hari bekerja, 2 kali pindaan.</p>
@@ -437,13 +445,19 @@ js = "\nconst P=[\n" + ",\n".join(js_rows) + "\n];\n"
 idx = replace_between(idx, "// P-START (generated from data/products.json by tools/build.py; edit products there)", "// P-END", js)
 
 cards = []
+last_cat = ""
 for p in P:
+    if p["cat"] != last_cat:
+        cards.append(f'<h3 class="gh">{E(p["cat"])}</h3>')
+        last_cat = p["cat"]
     tags = ('<span class="hot">Best seller</span>' if p.get("hot") else "") + "".join(f"<span>{E(t)}</span>" for t in p["t"])
     links = shopee_links(p)
-    buys = "".join(f'<a class="btn{" alt" if v else ""}" href="{E(u)}" target="_blank" rel="noopener">Buy on Shopee{" " + E(v) if v else ""}</a>' for v, u in links)
+    # one main button per card; Basic/Pro products send the buyer to the details page to choose
+    buys = (f'<a class="btn" href="templates/{p["slug"]}/">See Basic &amp; Pro</a>' if len(links) > 1 else
+            f'<a class="btn" href="{E(links[0][1])}" target="_blank" rel="noopener">Buy on Shopee</a><a class="btn alt" href="templates/{p["slug"]}/">Details</a>')
     cards.append(f'<article class="card"><a class="pic" href="templates/{p["slug"]}/" tabindex="-1" aria-hidden="true"><img src="img/{p["slug"]}-s.webp" alt="" width="480" height="480" loading="lazy"></a><div class="cat">{E(p["cat"])}</div><h3><a href="templates/{p["slug"]}/">{E(p["n"])}</a></h3>'
                  f'<div class="tags">{tags}</div><p>{E(p["d"])}</p><div class="price">{E(prices(p))}</div>'
-                 f'<div class="buy">{buys}<a class="btn alt" href="templates/{p["slug"]}/">Details</a></div></article>')
+                 f'<div class="buy">{buys}</div></article>')
 idx = replace_between(idx, "<!-- CARDS-START -->", "<!-- CARDS-END -->", "\n" + "\n".join(cards) + "\n")
 idx = replace_between(idx, "<!-- WA-START -->", "<!-- WA-END -->", wa_float(wa_url(WA_TEXT["en"])))
 put("", idx)

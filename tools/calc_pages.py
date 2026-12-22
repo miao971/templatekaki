@@ -39,7 +39,7 @@ T["en"] = dict(
  title="OT Calculator Malaysia 2026 – Overtime, EPF, SOCSO, PCB & Net Pay",
  desc="Free OT calculator for Malaysia. Work out overtime, rest day and public holiday pay, then EPF, SOCSO, EIS, PCB and take-home pay. No sign-up.",
  h1="OT & Salary Calculator Malaysia", intro="Type in the salary and hours. You get the overtime pay, EPF, SOCSO, EIS, PCB and what the staff member takes home. Free, no sign-up.",
- home="Home", crumb="OT calculator", nav=["All templates", "Custom", "Contact"],
+ home="Home", crumb="OT calculator", nav=["All templates", "Free tools", "Custom", "Contact"],
  pay="Salary", basic="Monthly basic salary (RM)", allow="Fixed allowances (RM)", allow_s="Counted in the OT rate. Leave out travel allowance and claims.",
  hours="Normal working hours per day", hours_s="Without the meal break. Usually 8.", who="Employee", whos=["Malaysian / PR, under 60", "Malaysian, 60 and above", "Foreign worker"],
  sk="Lindung 24 Jam (SKBBK)", sk_s="Paid by the employee. Untick for a Malaysian who opted out. Compulsory for foreign workers.",
@@ -66,7 +66,7 @@ T["ms"] = dict(
  title="Kalkulator OT Malaysia 2026 – Kira OT, KWSP, PERKESO, PCB & Gaji Bersih",
  desc="Kalkulator OT percuma. Kira kerja lebih masa, hari rehat dan cuti umum, kemudian KWSP, PERKESO, SIP, PCB dan gaji bersih. Tak perlu daftar.",
  h1="Kalkulator OT & Gaji Malaysia", intro="Masukkan gaji dan jam kerja. Terus nampak bayaran OT, KWSP, PERKESO, SIP, PCB dan gaji bersih pekerja. Percuma, tak perlu daftar.",
- home="Laman utama", crumb="Kalkulator OT", nav=["Semua template", "Tempahan khas", "Hubungi"],
+ home="Laman utama", crumb="Kalkulator OT", nav=["Semua template", "Alat percuma", "Tempahan khas", "Hubungi"],
  pay="Gaji", basic="Gaji pokok sebulan (RM)", allow="Elaun tetap (RM)", allow_s="Dikira dalam kadar OT. Jangan masukkan elaun perjalanan dan tuntutan.",
  hours="Jam kerja biasa sehari", hours_s="Tidak termasuk waktu rehat. Biasanya 8.", who="Pekerja", whos=["Warganegara / PR, bawah 60", "Warganegara, 60 ke atas", "Pekerja asing"],
  sk="Lindung 24 Jam (SKBBK)", sk_s="Dibayar oleh pekerja. Buang tanda jika pekerja tempatan sudah pilih keluar. Wajib untuk pekerja asing.",
@@ -93,7 +93,7 @@ T["zh"] = dict(
  title="马来西亚 OT 计算器 2026 – 加班费、EPF、SOCSO、PCB 和实领工资",
  desc="免费马来西亚 OT 计算器。算出加班、休息日和公共假期工资，再扣 EPF、SOCSO、EIS、PCB，马上看到实领工资。不用注册。",
  h1="马来西亚 OT 和薪水计算器", intro="填薪水和工时，马上看到加班费、EPF、SOCSO、EIS、PCB，还有员工实际领多少。免费，不用注册。",
- home="首页", crumb="OT 计算器", nav=["全部模板", "定制", "联络"],
+ home="首页", crumb="OT 计算器", nav=["全部模板", "免费工具", "定制", "联络"],
  pay="薪水", basic="每月底薪 (RM)", allow="固定津贴 (RM)", allow_s="会算进 OT 时薪。交通津贴和报销不要放进来。",
  hours="每天正常工时", hours_s="不包括吃饭时间，一般是 8。", who="员工", whos=["公民 / PR，60 岁以下", "公民，60 岁或以上", "外劳"],
  sk="Lindung 24 Jam (SKBBK)", sk_s="由员工付。本地员工如果已经选择退出，就取消打勾。外劳必须缴。",
@@ -204,7 +204,7 @@ def build(page, site, org, ld_css=CSS):
         h = page(t["title"], t["desc"], path, body, schema, lang)
         h = h.replace("../../", root) if root != "../../" else h
         h = h.replace("</style>", ld_css + "</style>", 1).replace('<meta property="og:type"', alts + '\n<meta property="og:type"', 1)
-        for a, b in zip(["All templates", "Custom", "Contact"], t["nav"]):
+        for a, b in zip(["All templates", "Free tools", "Custom", "Contact"], t["nav"]):
             h = h.replace(f">{a}</a>", f">{b}</a>", 1)
         out.append((path, h))
     return out

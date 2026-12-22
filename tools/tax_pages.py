@@ -19,7 +19,7 @@ T["en"] = dict(
  title="Tax Relief Calculator Malaysia YA2026 – How Much Relief Is Left?",
  desc="Free LHDN tax relief checker for YA2026. Type what you have spent and see how much relief is left in each category before 31 December, plus a rough tax estimate.",
  h1="Tax Relief Checker Malaysia (YA2026)", intro="Type in what you have spent this year. See how much relief is still left in each category before 31 December 2026, and roughly how much tax you pay. Free, no sign-up.",
- home="Home", crumb="Tax relief checker", nav=["All templates", "Custom", "Contact"],
+ home="Home", crumb="Tax relief checker", nav=["All templates", "Free tools", "Custom", "Contact"],
  inc="Income 2026", month="Monthly salary (RM)", bonus="Bonus and other income this year (RM)", fam="Family", fams=["Single", "Married, spouse has no income", "Married, spouse working"],
  kids="Children under 18", kids_s="Only those you claim. RM2,000 relief each.",
  spent="Spent so far in 2026 (RM)", spent_s="Leave blank what does not apply. Limit in brackets.",
@@ -48,7 +48,7 @@ T["ms"] = dict(
  title="Kalkulator Pelepasan Cukai YA2026 – Berapa Baki Pelepasan Anda?",
  desc="Semak pelepasan cukai LHDN YA2026 secara percuma. Masukkan perbelanjaan anda dan lihat baki pelepasan setiap kategori sebelum 31 Disember, serta anggaran cukai.",
  h1="Kalkulator Pelepasan Cukai (YA2026)", intro="Masukkan perbelanjaan anda tahun ini. Terus nampak baki pelepasan setiap kategori sebelum 31 Disember 2026, dan anggaran cukai anda. Percuma, tak perlu daftar.",
- home="Laman utama", crumb="Kalkulator pelepasan cukai", nav=["Semua template", "Tempahan khas", "Hubungi"],
+ home="Laman utama", crumb="Kalkulator pelepasan cukai", nav=["Semua template", "Alat percuma", "Tempahan khas", "Hubungi"],
  inc="Pendapatan 2026", month="Gaji sebulan (RM)", bonus="Bonus dan pendapatan lain tahun ini (RM)", fam="Keluarga", fams=["Bujang", "Berkahwin, pasangan tiada pendapatan", "Berkahwin, pasangan bekerja"],
  kids="Anak bawah 18 tahun", kids_s="Anak yang anda tuntut sahaja. Pelepasan RM2,000 seorang.",
  spent="Sudah belanja dalam 2026 (RM)", spent_s="Biarkan kosong jika tiada. Had dalam kurungan.",
@@ -77,7 +77,7 @@ T["zh"] = dict(
  title="马来西亚报税减免计算器 YA2026 – 你的减免还剩多少？",
  desc="免费查 LHDN YA2026 个人所得税减免。输入今年已花的钱，马上看到每一项减免在 12 月 31 日前还剩多少额度，以及大概要缴多少税。",
  h1="个人所得税减免计算器（YA2026）", intro="输入你今年已经花的钱，马上看到每一项减免在 2026 年 12 月 31 日前还剩多少额度，以及大概要缴多少税。免费，不用注册。",
- home="首页", crumb="报税减免计算器", nav=["全部模板", "定制", "联系"],
+ home="首页", crumb="报税减免计算器", nav=["全部模板", "免费工具", "定制", "联系"],
  inc="2026 年收入", month="月薪 (RM)", bonus="今年的花红和其他收入 (RM)", fam="家庭", fams=["单身", "已婚，配偶没有收入", "已婚，配偶有工作"],
  kids="18 岁以下的孩子", kids_s="只算由你申报的孩子，每个减免 RM2,000。",
  spent="2026 年已经花的钱 (RM)", spent_s="不适用的留空。括号里是上限。",
@@ -176,7 +176,7 @@ def build(page, site, org):
         h = page(t["title"], t["desc"], path, body, schema, lang)
         h = h.replace("../../", root) if root != "../../" else h
         h = h.replace("</style>", CSS + "</style>", 1).replace('<meta property="og:type"', alts + '\n<meta property="og:type"', 1)
-        for a, b in zip(["All templates", "Custom", "Contact"], t["nav"]):
+        for a, b in zip(["All templates", "Free tools", "Custom", "Contact"], t["nav"]):
             h = h.replace(f">{a}</a>", f">{b}</a>", 1)
         out.append((path, h))
     return out
