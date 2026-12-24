@@ -1,5 +1,66 @@
 [
  {
+  "slug": "excel-games-office-break",
+  "n": "Office Break Games",
+  "ids": [
+   "SP-31"
+  ],
+  "shopee": "https://shopee.com.my/product/9679542/41037681391",
+  "cat": "Personal",
+  "t": [
+   "New",
+   "QR Pay"
+  ],
+  "tri": 1,
+  "d": "8 small games inside a spreadsheet, from Sudoku to a Malaysia quiz, with a Boss Key. No macros.",
+  "k": "excel games permainan sudoku minesweeper quiz word game office pejabat rehat 游戏 数独 办公室 小游戏",
+  "title": "Excel Games – Sudoku, Minesweeper, Malaysia Quiz & More",
+  "desc": "8 games to play in Excel or Google Sheets: Sudoku, Minesweeper, word games, Malaysia quiz and more. Boss Key, 3 levels, no macros. RM5.90.",
+  "h1": "Office Break Games: 8 Games in One Excel File",
+  "intro": "Want a short break without installing anything? Open the file, pick a game and type your moves into the cells. The board changes by itself.",
+  "feat": [
+   "8 games: Word Guess, Sudoku, Minesweeper, Code Breaker, Sea Battle, Tic-Tac-Toe, Malaysia Quiz and Save Teh Tarik",
+   "Boss Key: one click jumps to a normal looking Sales Report with made-up numbers",
+   "Easy, Medium and Hard levels in 6 games",
+   "100 Sudoku puzzles, 100 quiz questions about Malaysia, and English and Malay words",
+   "Same game number, same puzzle, so you can challenge friends",
+   "Score Log for up to 10 players",
+   "Dashboard shows points, win rate and who is leading"
+  ],
+  "for": "Office workers, friends and families who like puzzles and want something light to play on a break.",
+  "bm": "8 permainan dalam satu fail Excel: Sudoku, Minesweeper, teka perkataan Inggeris dan Melayu, kuiz Malaysia dan lagi. Ada butang Boss Key, tiga tahap dan Score Log untuk 10 pemain. Tiada macro, boleh guna di Excel dan Google Sheets.",
+  "zh": "一个 Excel 文件，8 个小游戏：Sudoku、Minesweeper、英文和马来文猜字、马来西亚问答等等。有 Boss Key，可以选难度，还能记录 10 个玩家的分数。没有 macro，Excel 和 Google Sheets 都能玩。",
+  "faq": [
+   [
+    "How do I pay with QR?",
+    "Tap Pay with QR, type your name, email and phone number, then scan the DuitNow QR with your bank or e-wallet app. The QR is valid for about 3 minutes. Using your phone? Choose Touch 'n Go, or take a screenshot of the QR and open it from the gallery in your bank app."
+   ],
+   [
+    "Do I need to enable macros?",
+    "No. Every game runs on normal formulas."
+   ],
+   [
+    "Can I play it on my phone?",
+    "A computer is best, because the boards look small on a phone screen."
+   ],
+   [
+    "Does everything work in Google Sheets?",
+    "The games do. The CLEAR buttons work in Excel only, so in Google Sheets you select your answers and press Delete."
+   ],
+   [
+    "Can I play with friends?",
+    "Yes. Give everyone the same game number and level, then compare points in the Score Log."
+   ]
+  ],
+  "alt": [
+   "Office Break Games dashboard with 8 game tiles",
+   "Boss Key jumps from a game to a sales report",
+   "Word Guess and Save Teh Tarik word games",
+   "Sea Battle and Minesweeper boards"
+  ],
+  "pay": "https://hitpay.link/dyf7qc?express_checkout=true"
+ },
+ {
   "slug": "payroll-template-malaysia",
   "n": "Payroll & Payslip Manager",
   "ids": [
@@ -1266,59 +1327,6 @@
    "Printable job card and customer invoice",
    "Vehicle inspection report and service reminders",
    "Workshop board with car status and money owed"
-  ]
- },
- {
-  "slug": "excel-games-office-break",
-  "n": "Office Break Games",
-  "ids": [
-   "SP-31"
-  ],
-  "shopee": "https://shopee.com.my/product/9679542/41037681391",
-  "cat": "Personal",
-  "t": [],
-  "tri": 1,
-  "d": "8 small games inside a spreadsheet, from Sudoku to a Malaysia quiz, with a Boss Key. No macros.",
-  "k": "excel games permainan sudoku minesweeper quiz word game office pejabat rehat 游戏 数独 办公室 小游戏",
-  "title": "Excel Games – Sudoku, Minesweeper, Malaysia Quiz & More",
-  "desc": "8 games to play in Excel or Google Sheets: Sudoku, Minesweeper, word games, Malaysia quiz and more. Boss Key, 3 levels, no macros. RM5.90.",
-  "h1": "Office Break Games: 8 Games in One Excel File",
-  "intro": "Want a short break without installing anything? Open the file, pick a game and type your moves into the cells. The board changes by itself.",
-  "feat": [
-   "8 games: Word Guess, Sudoku, Minesweeper, Code Breaker, Sea Battle, Tic-Tac-Toe, Malaysia Quiz and Save Teh Tarik",
-   "Boss Key: one click jumps to a normal looking Sales Report with made-up numbers",
-   "Easy, Medium and Hard levels in 6 games",
-   "100 Sudoku puzzles, 100 quiz questions about Malaysia, and English and Malay words",
-   "Same game number, same puzzle, so you can challenge friends",
-   "Score Log for up to 10 players",
-   "Dashboard shows points, win rate and who is leading"
-  ],
-  "for": "Office workers, friends and families who like puzzles and want something light to play on a break.",
-  "bm": "8 permainan dalam satu fail Excel: Sudoku, Minesweeper, teka perkataan Inggeris dan Melayu, kuiz Malaysia dan lagi. Ada butang Boss Key, tiga tahap dan Score Log untuk 10 pemain. Tiada macro, boleh guna di Excel dan Google Sheets.",
-  "zh": "一个 Excel 文件，8 个小游戏：Sudoku、Minesweeper、英文和马来文猜字、马来西亚问答等等。有 Boss Key，可以选难度，还能记录 10 个玩家的分数。没有 macro，Excel 和 Google Sheets 都能玩。",
-  "faq": [
-   [
-    "Do I need to enable macros?",
-    "No. Every game runs on normal formulas."
-   ],
-   [
-    "Can I play it on my phone?",
-    "A computer is best, because the boards look small on a phone screen."
-   ],
-   [
-    "Does everything work in Google Sheets?",
-    "The games do. The CLEAR buttons work in Excel only, so in Google Sheets you select your answers and press Delete."
-   ],
-   [
-    "Can I play with friends?",
-    "Yes. Give everyone the same game number and level, then compare points in the Score Log."
-   ]
-  ],
-  "alt": [
-   "Office Break Games dashboard with 8 game tiles",
-   "Boss Key jumps from a game to a sales report",
-   "Word Guess and Save Teh Tarik word games",
-   "Sea Battle and Minesweeper boards"
   ]
  }
 ]

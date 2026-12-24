@@ -73,6 +73,11 @@ def shopee_links(p):
     return s if isinstance(s, list) else [["", s]]
 
 
+def go_key(kind, p, v=""):
+    """Name of the click-count page (go/<key>/) for a buy button; see track.js."""
+    return f"{kind}-{p['slug']}" + (f"-{v.lower()}" if v else "")
+
+
 def replace_between(text, start, end, new):
     a = text.index(start) + len(start)
     b = text.index(end, a)
@@ -147,6 +152,7 @@ def page(title, desc, path, body, schema, lang="en", wa=None, img=None):
 {body}
 <footer><div class="wrap">TemplateKaki MY · Excel &amp; Google Sheets templates made in Malaysia · <a href="mailto:templatekaki@gmail.com">templatekaki@gmail.com</a> · <a href="{E(wa)}" target="_blank" rel="noopener">WhatsApp 018-972 6892</a> · <a href="{SHOP}" rel="noopener">Shopee shop</a></div></footer>
 {wa_float(wa, lang)}
+<script src="/track.js" defer></script>
 </body>
 </html>
 """.replace('href="../../custom-excel-template/"', 'href="../../custom-excel-template/"')
@@ -162,8 +168,12 @@ def product_page(p):
     path = f"templates/{p['slug']}/"
     pr = prices(p)
     buttons = "".join(
-        f'<a class="btn {"b1" if i == 0 else "b2"}" href="{E(u)}" rel="noopener">Buy {E(v + " ") if v else ""}on Shopee</a>'
+        f'<a class="btn {"b1" if i == 0 and not p.get("pay") else "b2"}" href="{E(u)}" target="_blank" rel="noopener" data-go="{go_key("shopee", p, v)}">Buy {E(v + " ") if v else ""}on Shopee</a>'
         for i, (v, u) in enumerate(shopee_links(p)))
+    note = ""
+    if p.get("pay"):
+        buttons = f'<a class="btn b1" href="{E(p["pay"])}" target="_blank" rel="noopener" data-go="{go_key("qr", p)}">Pay with QR</a>' + buttons
+        note = '<p style="font-size:14px;margin:14px 0 0">DuitNow QR or Touch \'n Go, paid through HitPay. The payment page shows our registered name, LEE SHENG MIAO. Your download is emailed right after payment.</p>'
     wa = wa_product(p["n"])
     buttons += f'<a class="btn w" href="{E(wa)}" target="_blank" rel="noopener">Ask on WhatsApp</a>'
     im = f"../../img/{p['slug']}"
@@ -184,6 +194,7 @@ def product_page(p):
                 "Every document in English, Bahasa Melayu and 中文."]
     goods = "".join(f"<li>{E(g)}</li>" for g in good)
     faq = p["faq"] + [["How do I receive the file?",
+                       ("Pay with QR: the download link is emailed to you right after payment. On Shopee: " if p.get("pay") else "") +
                        "Order on Shopee and leave your email in the message to the seller. The file is sent to your email after payment; please check Spam or Promotions too."],
                       ["Can you make a version for my business?",
                        "Yes. We build custom Excel and Google Sheets templates from RM49.90. See the custom templates page."]]
@@ -200,7 +211,7 @@ def product_page(p):
 <h1>{E(p['h1'])}</h1>
 <p>{E(p['intro'])}</p>
 <div class="price">{E(pr)}</div>
-<div class="cta">{buttons}</div>
+<div class="cta">{buttons}</div>{note}
 </div><img src="{im}-1.webp" alt="{E(p['alt'][0])}" width="1024" height="1024" fetchpriority="high"></div>
 </div></div></header>
 <main class="wrap">
@@ -440,6 +451,7 @@ js_rows = []
 for p in P:
     row = {"n": p["n"], "s": p["slug"], "shopee": p["shopee"], "ids": p["ids"], "cat": p["cat"], "d": p["d"], "t": p["t"], "k": p["k"]}
     if p.get("hot"): row["hot"] = 1
+    if p.get("pay"): row["pay"] = p["pay"]
     js_rows.append(" " + json.dumps(row, ensure_ascii=False))
 js = "\nconst P=[\n" + ",\n".join(js_rows) + "\n];\n"
 idx = replace_between(idx, "// P-START (generated from data/products.json by tools/build.py; edit products there)", "// P-END", js)
@@ -454,13 +466,22 @@ for p in P:
     links = shopee_links(p)
     # one main button per card; Basic/Pro products send the buyer to the details page to choose
     buys = (f'<a class="btn" href="templates/{p["slug"]}/">See Basic &amp; Pro</a>' if len(links) > 1 else
-            f'<a class="btn" href="{E(links[0][1])}" target="_blank" rel="noopener">Buy on Shopee</a><a class="btn alt" href="templates/{p["slug"]}/">Details</a>')
+            f'<a class="btn" href="{E(p["pay"])}" target="_blank" rel="noopener" data-go="{go_key("qr", p)}">Pay with QR</a><a class="btn alt" href="templates/{p["slug"]}/">Details</a>' if p.get("pay") else
+            f'<a class="btn" href="{E(links[0][1])}" target="_blank" rel="noopener" data-go="{go_key("shopee", p)}">Buy on Shopee</a><a class="btn alt" href="templates/{p["slug"]}/">Details</a>')
     cards.append(f'<article class="card"><a class="pic" href="templates/{p["slug"]}/" tabindex="-1" aria-hidden="true"><img src="img/{p["slug"]}-s.webp" alt="" width="480" height="480" loading="lazy"></a><div class="cat">{E(p["cat"])}</div><h3><a href="templates/{p["slug"]}/">{E(p["n"])}</a></h3>'
                  f'<div class="tags">{tags}</div><p>{E(p["d"])}</p><div class="price">{E(prices(p))}</div>'
                  f'<div class="buy">{buys}</div></article>')
 idx = replace_between(idx, "<!-- CARDS-START -->", "<!-- CARDS-END -->", "\n" + "\n".join(cards) + "\n")
 idx = replace_between(idx, "<!-- WA-START -->", "<!-- WA-END -->", wa_float(wa_url(WA_TEXT["en"])))
 put("", idx)
+
+# ---------- click-count pages: track.js loads one in a hidden frame when a buy button is tapped,
+# so Cloudflare Web Analytics lists it under Paths as /go/<key>/ ----------
+keys = ["shopee-shop"] + [go_key("shopee", p, v) for p in P for v, _ in shopee_links(p)] + [go_key("qr", p) for p in P if p.get("pay")]
+for k in keys:
+    d = ROOT / "go" / k
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "index.html").write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>{k}</title></head><body><a href="/">TemplateKaki MY</a></body></html>\n', encoding="utf-8")
 
 # ---------- sitemap, robots, llms.txt ----------
 urls = [SITE] + [SITE + w for w in written]
