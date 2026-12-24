@@ -1211,5 +1211,114 @@
    "Progress claim with retention and VO",
    "Profit and money owed for each project"
   ]
+ },
+ {
+  "slug": "car-workshop-job-card-template-excel",
+  "n": "Car Workshop Job Card Manager Pro",
+  "ids": [
+   "SP-30"
+  ],
+  "shopee": "https://shopee.com.my/product/9679542/56173571739",
+  "cat": "Industry systems",
+  "t": [],
+  "tri": 1,
+  "d": "Job cards, quotations, invoices, service reminders, parts stock and profit for your car workshop in one file.",
+  "k": "bengkel kereta kad kerja job card workshop servis kereta invois mekanik foreman 修车厂 汽车维修 保养 工作单",
+  "title": "Car Workshop Job Card Template Excel – Bengkel Kereta",
+  "desc": "Job card template for car workshops in Malaysia: quotation, invoice, receipt, service reminders, vehicle history and parts stock in Excel. RM39.90.",
+  "h1": "Car Workshop Job Card & Invoice Template (Excel + Google Sheets)",
+  "intro": "Job cards on paper, invoices in another book, and nobody remembers when a customer's next service is due? Key in each job once, and the file prints the job card, the invoice and the reminder for you.",
+  "feat": [
+   "Print a job card with no prices for the mechanic, or a blank one to fill in by hand",
+   "Quotation, invoice and receipt, with deposits and part payments",
+   "Workshop Board: every car's status, its next step and who still owes money",
+   "Service reminders by date or km, with a WhatsApp message in English, BM or 中文 ready to copy",
+   "Full service history for every plate number",
+   "Bookings by day and a 24-point vehicle inspection report",
+   "Parts stock with reorder alerts, and price changes that keep old jobs correct",
+   "Daily closing by payment method, with a cash count",
+   "Power BI-style dashboard: sales, profit, jobs done and sales by mechanic",
+   "3 Word forms in English, BM and 中文: extra work, customer-supplied parts and late collection (samples, not legal advice)"
+  ],
+  "for": "Car workshops, service centres and tyre, battery or aircond shops in Malaysia that want job cards, invoices and service records in one place.",
+  "bm": "Template Excel untuk bengkel kereta: job card, sebut harga, invois, resit, sejarah servis ikut nombor plat, peringatan servis, stok alat ganti dan tutup kira harian dalam satu fail. Mekanik boleh guna borang kosong untuk tulis tangan. Boleh guna di Excel dan Google Sheets.",
+  "zh": "修车厂 Excel 模板：job card、报价单、发票、收据、每个车牌的维修记录、保养提醒、零件库存和每日结算，一个文件管好。师傅也可以用空白 job card 手写。Excel 和 Google Sheets 都能用。",
+  "faq": [
+   [
+    "My mechanics do not use a computer. Can they still use it?",
+    "Yes. Print the blank job card, let them write the parts and labour by hand, and key it in at the office later. The columns are in the same order."
+   ],
+   [
+    "How does it know when a car is due for service?",
+    "A service job sets the next one, 6 months or 7,500 km later by default. You can change the months and km for each job type, or type your own date."
+   ],
+   [
+    "How many cars and jobs can it hold?",
+    "Up to 1,000 cars, 2,000 jobs, 5,000 job lines and 500 price list items."
+   ],
+   [
+    "Does it submit e-Invoices?",
+    "No. It does not replace LHDN MyInvois or your accounting system."
+   ]
+  ],
+  "alt": [
+   "Car workshop dashboard with sales, profit and alerts",
+   "Printable job card and customer invoice",
+   "Vehicle inspection report and service reminders",
+   "Workshop board with car status and money owed"
+  ]
+ },
+ {
+  "slug": "excel-games-office-break",
+  "n": "Office Break Games",
+  "ids": [
+   "SP-31"
+  ],
+  "shopee": "https://shopee.com.my/product/9679542/41037681391",
+  "cat": "Personal",
+  "t": [],
+  "tri": 1,
+  "d": "8 small games inside a spreadsheet, from Sudoku to a Malaysia quiz, with a Boss Key. No macros.",
+  "k": "excel games permainan sudoku minesweeper quiz word game office pejabat rehat 游戏 数独 办公室 小游戏",
+  "title": "Excel Games – Sudoku, Minesweeper, Malaysia Quiz & More",
+  "desc": "8 games to play in Excel or Google Sheets: Sudoku, Minesweeper, word games, Malaysia quiz and more. Boss Key, 3 levels, no macros. RM5.90.",
+  "h1": "Office Break Games: 8 Games in One Excel File",
+  "intro": "Want a short break without installing anything? Open the file, pick a game and type your moves into the cells. The board changes by itself.",
+  "feat": [
+   "8 games: Word Guess, Sudoku, Minesweeper, Code Breaker, Sea Battle, Tic-Tac-Toe, Malaysia Quiz and Save Teh Tarik",
+   "Boss Key: one click jumps to a normal looking Sales Report with made-up numbers",
+   "Easy, Medium and Hard levels in 6 games",
+   "100 Sudoku puzzles, 100 quiz questions about Malaysia, and English and Malay words",
+   "Same game number, same puzzle, so you can challenge friends",
+   "Score Log for up to 10 players",
+   "Dashboard shows points, win rate and who is leading"
+  ],
+  "for": "Office workers, friends and families who like puzzles and want something light to play on a break.",
+  "bm": "8 permainan dalam satu fail Excel: Sudoku, Minesweeper, teka perkataan Inggeris dan Melayu, kuiz Malaysia dan lagi. Ada butang Boss Key, tiga tahap dan Score Log untuk 10 pemain. Tiada macro, boleh guna di Excel dan Google Sheets.",
+  "zh": "一个 Excel 文件，8 个小游戏：Sudoku、Minesweeper、英文和马来文猜字、马来西亚问答等等。有 Boss Key，可以选难度，还能记录 10 个玩家的分数。没有 macro，Excel 和 Google Sheets 都能玩。",
+  "faq": [
+   [
+    "Do I need to enable macros?",
+    "No. Every game runs on normal formulas."
+   ],
+   [
+    "Can I play it on my phone?",
+    "A computer is best, because the boards look small on a phone screen."
+   ],
+   [
+    "Does everything work in Google Sheets?",
+    "The games do. The CLEAR buttons work in Excel only, so in Google Sheets you select your answers and press Delete."
+   ],
+   [
+    "Can I play with friends?",
+    "Yes. Give everyone the same game number and level, then compare points in the Score Log."
+   ]
+  ],
+  "alt": [
+   "Office Break Games dashboard with 8 game tiles",
+   "Boss Key jumps from a game to a sales report",
+   "Word Guess and Save Teh Tarik word games",
+   "Sea Battle and Minesweeper boards"
+  ]
  }
 ]
