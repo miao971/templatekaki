@@ -117,7 +117,7 @@ nav .links{display:flex;gap:4px;flex-wrap:wrap}nav .links a{padding:10px 12px;te
 .tags span{font-size:13px;padding:2px 9px;border-radius:999px;background:var(--mint);color:#0b4f4a;font-weight:600}
 .tags span.hot{background:var(--acc);color:#2a1d00}
 .buy{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.buy a,.buy button{background:var(--teal);color:#fff;flex:1}.buy a.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);flex:none}
+.buy a,.buy button{background:var(--teal);color:#fff;flex:1}.buy a.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);flex:none}.buy a.w{flex:1}.buy:has(.w) a{white-space:nowrap;padding:0 10px}.buy a.w:last-child{flex:1 0 100%}
 .price{font-weight:700;font-size:15px}
 .empty{color:var(--mute);padding:20px 0}
 .grid h3.gh{grid-column:1/-1;font-size:22px;margin:18px 0 0}.grid h3.gh:first-child{margin-top:0}
@@ -150,7 +150,7 @@ dialog::backdrop{background:#0009}
 <div class="chips" id="chips"></div>
 <div class="grid" id="grid"><!-- CARDS-START -->
 <h3 class="gh">Personal</h3>
-<article class="card"><a class="pic" href="templates/excel-games-office-break/" tabindex="-1" aria-hidden="true"><img src="img/excel-games-office-break-s.webp" alt="" width="480" height="480" loading="lazy"></a><div class="cat">Personal</div><h3><a href="templates/excel-games-office-break/">Office Break Games</a></h3><div class="tags"><span>New</span><span>QR Pay</span></div><p>8 small games inside a spreadsheet, from Sudoku to a Malaysia quiz, with a Boss Key. No macros.</p><div class="price">RM5.90</div><div class="buy"><a class="btn" href="https://hitpay.link/dyf7qc?express_checkout=true" target="_blank" rel="noopener" data-go="qr-excel-games-office-break">Pay with QR</a><a class="btn alt" href="templates/excel-games-office-break/">Details</a></div></article>
+<article class="card"><a class="pic" href="templates/excel-games-office-break/" tabindex="-1" aria-hidden="true"><img src="img/excel-games-office-break-s.webp" alt="" width="480" height="480" loading="lazy"></a><div class="cat">Personal</div><h3><a href="templates/excel-games-office-break/">Office Break Games</a></h3><div class="tags"><span>New</span><span>QR Pay</span></div><p>8 small games inside a spreadsheet, from Sudoku to a Malaysia quiz, with a Boss Key. No macros.</p><div class="price">RM5.90</div><div class="buy"><a class="btn" href="https://hitpay.link/dyf7qc?express_checkout=true" target="_blank" rel="noopener" data-go="qr-excel-games-office-break">Pay with QR</a><a class="btn alt w" href="https://shopee.com.my/product/9679542/41037681391" target="_blank" rel="noopener" data-go="shopee-excel-games-office-break">Buy on Shopee</a><a class="btn alt w" href="templates/excel-games-office-break/">Details</a></div></article>
 <article class="card"><a class="pic" href="templates/cny-ang-pao-planner-excel/" tabindex="-1" aria-hidden="true"><img src="img/cny-ang-pao-planner-excel-s.webp" alt="" width="480" height="480" loading="lazy"></a><div class="cat">Personal</div><h3><a href="templates/cny-ang-pao-planner-excel/">CNY Budget &amp; Ang Pao Planner</a></h3><div class="tags"></div><p>Who gets ang pao and how much, how many new notes to change at the bank, and what CNY 2027 costs you.</p><div class="price">RM9.90</div><div class="buy"><a class="btn" href="https://shopee.com.my/product/9679542/54973401023" target="_blank" rel="noopener" data-go="shopee-cny-ang-pao-planner-excel">Buy on Shopee</a><a class="btn alt" href="templates/cny-ang-pao-planner-excel/">Details</a></div></article>
 <article class="card"><a class="pic" href="templates/2027-planner-malaysia/" tabindex="-1" aria-hidden="true"><img src="img/2027-planner-malaysia-s.webp" alt="" width="480" height="480" loading="lazy"></a><div class="cat">Personal</div><h3><a href="templates/2027-planner-malaysia/">2027 Planner (Malaysia)</a></h3><div class="tags"></div><p>2027 public holidays by state, school holidays, long-weekend leave ideas, week view, habits and goals.</p><div class="price">RM9.90</div><div class="buy"><a class="btn" href="https://shopee.com.my/product/9679542/41287460442" target="_blank" rel="noopener" data-go="shopee-2027-planner-malaysia">Buy on Shopee</a><a class="btn alt" href="templates/2027-planner-malaysia/">Details</a></div></article>
 <article class="card"><a class="pic" href="templates/wedding-planner-excel-malaysia/" tabindex="-1" aria-hidden="true"><img src="img/wedding-planner-excel-malaysia-s.webp" alt="" width="480" height="480" loading="lazy"></a><div class="cat">Personal</div><h3><a href="templates/wedding-planner-excel-malaysia/">Wedding Planner</a></h3><div class="tags"></div><p>Budget, guest list, checklist, vendor compare, song list and photo list for your big day.</p><div class="price">RM12.90</div><div class="buy"><a class="btn" href="https://shopee.com.my/product/9679542/47773068840" target="_blank" rel="noopener" data-go="shopee-wedding-planner-excel-malaysia">Buy on Shopee</a><a class="btn alt" href="templates/wedding-planner-excel-malaysia/">Details</a></div></article>
@@ -333,7 +333,7 @@ let LIVE={}; // {id:{name,price}} from the Apps Script Products sheet
 const rm=n=>"RM"+Number(n).toFixed(2);
 function priceText(p){const ids=p.ids||[],pr=id=>LIVE[id]?LIVE[id].price:PRICE[id];return ids.filter(pr).map(id=>(ids.length>1?(id.endsWith("P")?"Pro ":"Basic "):"")+rm(pr(id))).join(" · ")}
 function buyLinks(p){
-  if(p.pay)return `<a class="btn" href="${esc(p.pay)}" target="_blank" rel="noopener" data-go="qr-${esc(p.s)}">Pay with QR</a>`;
+  if(p.pay)return `<a class="btn" href="${esc(p.pay)}" target="_blank" rel="noopener" data-go="qr-${esc(p.s)}">Pay with QR</a><a class="btn alt w" href="${esc(p.shopee)}" target="_blank" rel="noopener" data-go="shopee-${esc(p.s)}">Buy on Shopee</a>`;
   const s=p.shopee||LINKS.shopee,out=[],live=(p.ids||[]).filter(id=>LIVE[id]);
   for(const id of live){const v=live.length>1?(id.endsWith("P")?"Pro ":"Basic "):"";out.push(`<button type="button" class="btn" data-buy="${esc(id)}">Buy ${v}${rm(LIVE[id].price)}</button>`)}
   for(const[v,u]of(Array.isArray(s)?s:s?[["",s]]:[]))out.push(`<a class="btn${live.length||v?" alt":""}" href="${esc(u)}" target="_blank" rel="noopener" data-go="shopee-${esc(p.s)}${v?"-"+esc(v.toLowerCase()):""}">${live.length?"Shopee":"Buy on Shopee"}${v?" "+esc(v):""}</a>`);
@@ -344,7 +344,7 @@ function buyLinks(p){
 // one main button per card: Basic/Pro products go to the details page to choose
 function cardButtons(p){const s=p.shopee,live=(p.ids||[]).some(id=>LIVE[id]);
   if(!live&&Array.isArray(s)&&s.length>1)return `<a class="btn" href="templates/${esc(p.s)}/">See Basic &amp; Pro</a>`;
-  return buyLinks(p)+`<a class="btn alt" href="templates/${esc(p.s)}/">Details</a>`}
+  return buyLinks(p)+`<a class="btn alt${p.pay?" w":""}" href="templates/${esc(p.s)}/">Details</a>`}
 function render(){
   const t=q.value.trim().toLowerCase();
   const list=P.filter(p=>(cat=="All"||p.cat==cat)&&(!t||(p.n+" "+p.d+" "+p.k).toLowerCase().includes(t)));

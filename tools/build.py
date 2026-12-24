@@ -473,7 +473,7 @@ for p in P:
     links = shopee_links(p)
     # one main button per card; Basic/Pro products send the buyer to the details page to choose
     buys = (f'<a class="btn" href="templates/{p["slug"]}/">See Basic &amp; Pro</a>' if len(links) > 1 else
-            f'<a class="btn" href="{E(p["pay"])}" target="_blank" rel="noopener" data-go="{go_key("qr", p)}">Pay with QR</a><a class="btn alt" href="templates/{p["slug"]}/">Details</a>' if p.get("pay") else
+            f'<a class="btn" href="{E(p["pay"])}" target="_blank" rel="noopener" data-go="{go_key("qr", p)}">Pay with QR</a><a class="btn alt w" href="{E(p["shopee"])}" target="_blank" rel="noopener" data-go="{go_key("shopee", p, "")}">Buy on Shopee</a><a class="btn alt w" href="templates/{p["slug"]}/">Details</a>' if p.get("pay") else
             f'<a class="btn" href="{E(links[0][1])}" target="_blank" rel="noopener" data-go="{go_key("shopee", p)}">Buy on Shopee</a><a class="btn alt" href="templates/{p["slug"]}/">Details</a>')
     cards.append(f'<article class="card"><a class="pic" href="templates/{p["slug"]}/" tabindex="-1" aria-hidden="true"><img src="img/{p["slug"]}-s.webp" alt="" width="480" height="480" loading="lazy"></a><div class="cat">{E(p["cat"])}</div><h3><a href="templates/{p["slug"]}/">{E(p["n"])}</a></h3>'
                  f'<div class="tags">{tags}</div><p>{E(p["d"])}</p><div class="price">{E(prices(p))}</div>'
