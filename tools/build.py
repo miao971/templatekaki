@@ -13,7 +13,14 @@ SITE = "https://templatekaki.pages.dev/"
 SHOP = "https://shopee.com.my/templatekakimy"
 TODAY = datetime.date.today().isoformat()
 E = html.escape
-ETSY = "https://www.etsy.com/shop/TemplateKakiMY"
+ETSY = "https://templatekakimy.etsy.com"  # Share & Save link: Etsy refunds part of the fee on orders from it
+
+
+def etsy_share(url):
+    """Listing link in Etsy's Share & Save format (data/us.json keeps the normal links)."""
+    return url.replace("https://www.etsy.com/listing/", ETSY + "/listing/")
+
+
 _sm = ROOT / "sitemap.xml"
 OLD = dict(re.findall(r"<loc>(.*?)</loc><lastmod>(.*?)</lastmod>", _sm.read_text(encoding="utf-8"))) if _sm.exists() else {}
 MOD = {}
@@ -378,10 +385,10 @@ def us_product(p):
 <div class="crumb"><a href="../">US templates</a> › {E(p['cat'])} › {E(p['n'])}</div>
 <h1>{E(p['h1'])}</h1>
 <p>{E(p['intro'])}</p>
-<div class="cta"><a class="btn b1" href="{p['etsy']}" rel="noopener">See price on Etsy</a><a class="btn b2" href="{ETSY}" rel="noopener">Visit the Etsy shop</a></div>
+<div class="cta"><a class="btn b1" href="{etsy_share(p['etsy'])}" rel="noopener">See price on Etsy</a><a class="btn b2" href="{ETSY}" rel="noopener">Visit the Etsy shop</a></div>
 </div></div></header>
 <main class="wrap">
-<section><a href="{p['etsy']}" rel="noopener"><img class="shot" src="{p['img']}" alt="{E(p['h1'])}" width="794" height="596"></a></section>
+<section><a href="{etsy_share(p['etsy'])}" rel="noopener"><img class="shot" src="{p['img']}" alt="{E(p['h1'])}" width="794" height="596"></a></section>
 <section><h2>What's inside</h2><ul class="f">{feats}</ul></section>
 <section><h2>{E(p['hq'])}</h2>{answer}</section>
 <section><h2>Who it's for</h2><p>{E(p['for'])}</p></section>
@@ -503,7 +510,7 @@ for p in P:
 llms += ["", "## Free tools"] + [f"- [{t['h1']}]({SITE}{calc_pages.PATHS[k]}): {t['desc']}" for k, t in calc_pages.T.items()] + [f"- [{t['h1']}]({SITE}{tax_pages.PATHS[k]}): {t['desc']}" for k, t in tax_pages.T.items()]
 llms += ["", "## US editions (sold on Etsy: " + ETSY + ")"]
 for p in US:
-    llms.append(f"- [{p['n']}]({SITE}us/{p['slug']}/): {p['desc']} Buy: {p['etsy']}")
+    llms.append(f"- [{p['n']}]({SITE}us/{p['slug']}/): {p['desc']} Buy: {etsy_share(p['etsy'])}")
 llms += ["", "## Services", f"- [Custom Excel & Google Sheets templates]({SITE}custom-excel-template/): Basic RM49.90, Standard RM99.90, Advanced RM199.90."]
 (ROOT / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
 print("pages:", len(written), "| urls in sitemap:", len(urls))
