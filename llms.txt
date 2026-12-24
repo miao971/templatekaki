@@ -54,6 +54,7 @@
 - [Wedding Planner](https://templatekaki.pages.dev/us/wedding-planner-spreadsheet/): Wedding planner spreadsheet with budget, guest list, RSVP, seating plan, vendor comparison and day-of timeline. Google Sheets and Excel. Buy: https://www.etsy.com/listing/4639126260/wedding-planner-spreadsheet-excel-google
 - [Small Business Starter Bundle](https://templatekaki.pages.dev/us/small-business-spreadsheet-bundle/): Four spreadsheets for product businesses: pricing calculator, inventory tracker, wholesale orders and Schedule C tax. Excel and Google Sheets. Buy: https://www.etsy.com/listing/4642368009/small-business-bundle-excel-google
 - [2027 Money Reset Bundle](https://templatekaki.pages.dev/us/2027-budget-bundle/): 2027 budget bundle with a monthly budget planner, debt payoff planner and 2027 calendar planner. Excel and Google Sheets, no subscription. Buy: https://www.etsy.com/listing/4642369073/2027-budget-planner-bundle-excel-google
+- [Office Break Games](https://templatekaki.pages.dev/us/excel-games-spreadsheet/): 8 games in one spreadsheet: Sudoku, Minesweeper, a word game, trivia and more, with a Boss Key button. No macros. For Excel and Google Sheets. Buy: https://www.etsy.com/listing/4647134866/excel-games-spreadsheet-office-break
 
 ## Services
 - [Custom Excel & Google Sheets templates](https://templatekaki.pages.dev/custom-excel-template/): Basic RM49.90, Standard RM99.90, Advanced RM199.90.

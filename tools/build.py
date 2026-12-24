@@ -361,7 +361,7 @@ def us_product(p):
         ["How do I get the file?", "Buy it on Etsy and download it from your Etsy purchases right after payment. Nothing is shipped."]]
     faqs = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in faq)
     by = {r["slug"]: r for r in US}
-    rel = [by[x] for x in p["parts"]] if bundle else [r for r in US if r["cat"] == p["cat"] and r is not p][:3]
+    rel = [by[x] for x in p["parts"]] if bundle else ([r for r in US if r["cat"] == p["cat"] and r is not p] or [r for r in US if r is not p and "parts" not in r])[:3]
     many = "Each file opens" if bundle else "Opens"
     body = f"""<div class="hero">
 <div class="crumb"><a href="../">US templates</a> › {E(p['cat'])} › {E(p['n'])}</div>

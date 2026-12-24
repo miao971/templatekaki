@@ -602,5 +602,51 @@
    "debt-payoff-spreadsheet",
    "2027-planner-spreadsheet"
   ]
+ },
+ {
+  "slug": "excel-games-spreadsheet",
+  "n": "Office Break Games",
+  "cat": "Fun & games",
+  "etsy": "https://www.etsy.com/listing/4647134866/excel-games-spreadsheet-office-break",
+  "img": "https://i.etsystatic.com/69259797/r/il/49924a/9090298966/il_794xN.9090298966_fid1.jpg",
+  "title": "Excel Games Spreadsheet: 8 Office Games with a Boss Key",
+  "desc": "8 games in one spreadsheet: Sudoku, Minesweeper, a word game, trivia and more, with a Boss Key button. No macros. For Excel and Google Sheets.",
+  "h1": "Excel Games Spreadsheet: 8 Office Break Games with a Boss Key",
+  "intro": "Eight puzzle and word games that live inside a normal spreadsheet. Type, press Enter, and the board changes by itself. A red Boss Key button jumps to a plain Sales Report.",
+  "feat": [
+   "Word Guess: 300 five-letter words in 2 word packs",
+   "Sudoku: 100 puzzles, 40 easy, 30 medium and 30 hard",
+   "Minesweeper: 300 boards you can solve without guessing",
+   "Code Breaker: 450 secret codes with 3, 4 or 5 digits",
+   "Sea Battle: 100 enemy fleets to find and sink",
+   "Trivia Quiz: 100 questions, with a short fact after each answer",
+   "Save the Coffee: 100 word puzzles, hangman style",
+   "Tic-Tac-Toe against the computer",
+   "Dashboard and Score Log for up to 10 players"
+  ],
+  "for": "Anyone who wants a quiet puzzle on a break without installing anything, and coworkers who like to compare scores. These are puzzle games, not moving arcade games.",
+  "hq": "Can you play games in Excel without macros?",
+  "hp": [
+   "Yes. Turn-based games such as Sudoku, Minesweeper and word games can run on formulas alone. You type a move in a cell, press Enter, and formulas and cell colors update the board.",
+   "For example, in Word Guess you type a 5-letter word. Letters in the right place turn green, letters in the wrong place turn amber, and the rest turn gray."
+  ],
+  "faq": [
+   [
+    "What does the Boss Key do?",
+    "It opens a plain Sales Report with made-up figures and a chart. You can type your own company name on it. It takes one click in Excel and two in Google Sheets."
+   ],
+   [
+    "Can I play with coworkers?",
+    "Yes. The same game number and level gives everyone the same puzzle, so you can compare points. Each player needs their own copy."
+   ],
+   [
+    "Does it work offline?",
+    "Yes, in Excel. Google Sheets needs an internet connection."
+   ],
+   [
+    "Can I play on a phone?",
+    "A computer is best, because the boards are small on a phone."
+   ]
+  ]
  }
 ]
